@@ -7312,7 +7312,7 @@ msgstr "選択 (&S)"
 
 #: qtplugins/select/select.cpp:199
 msgid "Select Element"
-msgstr "元素を選択"
+msgstr "元素による選択"
 
 #: qtplugins/select/select.cpp:287
 #, fuzzy
