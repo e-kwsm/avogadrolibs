@@ -2814,7 +2814,7 @@ msgstr ""
 #: qtplugins/forcefield/forcefield.cpp:1105
 #: qtplugins/openbabel/openbabel.cpp:50 qtplugins/openbabel/openbabel.cpp:562
 msgid "Optimize Geometry"
-msgstr "&Prilagodi Geometriju"
+msgstr "Prilagodi Geometriju"
 
 #: qtplugins/autoopt/autoopt.cpp:716
 #: qtplugins/cp2kinput/cp2kinputdialog.cpp:261
