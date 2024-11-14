@@ -3200,7 +3200,7 @@ msgstr "扩展(&E)"
 #: qtplugins/commandscripts/command.cpp:135
 #: qtplugins/commandscripts/command.cpp:820
 msgid "Scripts"
-msgstr "脚本(&S)"
+msgstr "脚本"
 
 #: qtplugins/commandscripts/command.cpp:238
 #: qtplugins/cp2kinput/cp2kinput.cpp:87
