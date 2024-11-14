@@ -6695,7 +6695,7 @@ msgstr ""
 #: qtplugins/propertytables/propertymodel.cpp:1031
 #, fuzzy
 msgid "Color"
-msgstr "رەڭلەر:"
+msgstr "رەڭلەر"
 
 #: qtplugins/propertytables/propertymodel.cpp:991
 msgid "Atom"
