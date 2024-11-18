@@ -5540,7 +5540,7 @@ msgstr "分析 (&A)"
 #: qtplugins/propertytables/propertytables.cpp:88
 #: qtplugins/symmetry/symmetry.cpp:84
 msgid "&Properties"
-msgstr "性質"
+msgstr "性質 (&P)"
 
 #: qtplugins/molecularproperties/molecularproperties.cpp:229
 msgid "Show molecular properties."
