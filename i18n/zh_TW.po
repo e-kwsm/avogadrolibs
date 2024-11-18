@@ -5522,8 +5522,9 @@ msgstr ""
 #: qtplugins/qtaim/qtaimextension.cpp:68 qtplugins/spectra/spectra.cpp:43
 #: qtplugins/surfaces/orbitals.cpp:117 qtplugins/surfaces/surfaces.cpp:530
 #: qtplugins/symmetry/symmetry.cpp:84 qtplugins/vibrations/vibrations.cpp:47
+#, fuzzy
 msgid "&Analyze"
-msgstr ""
+msgstr "分析 (&A)"
 
 #: qtplugins/molecularproperties/molecularproperties.cpp:63
 #: qtplugins/propertytables/propertytables.cpp:88
