@@ -4750,7 +4750,7 @@ msgstr ""
 #: qtplugins/hydrogens/hydrogens.cpp:96
 #, fuzzy
 msgid "&Hydrogens"
-msgstr "氫"
+msgstr "氫 (&H)"
 
 #: qtplugins/hydrogens/hydrogens.cpp:161 qtplugins/openbabel/openbabel.cpp:89
 #, fuzzy
