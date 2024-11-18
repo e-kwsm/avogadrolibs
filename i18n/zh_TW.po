@@ -4727,7 +4727,7 @@ msgstr ""
 #: qtplugins/hydrogens/hydrogens.cpp:58
 #, fuzzy
 msgid "&Adjust Hydrogens"
-msgstr "自動加上氫原子"
+msgstr "自動加上氫原子 (&A)"
 
 #: qtplugins/hydrogens/hydrogens.cpp:64 qtplugins/hydrogens/hydrogens.cpp:158
 #: qtplugins/openbabel/openbabel.cpp:77
