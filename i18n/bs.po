@@ -2516,6 +2516,7 @@ msgstr "djelomični naboj…"
 
 #: qtplugins/applycolors/applycolors.cpp:89
 #, fuzzy
+#| msgid "Secondary Structure"
 msgid "By Secondary Structure"
 msgstr "sekundarnu strukturu"
 
