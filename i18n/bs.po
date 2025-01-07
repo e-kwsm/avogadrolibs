@@ -2522,6 +2522,7 @@ msgstr "sekundarnu strukturu"
 
 #: qtplugins/applycolors/applycolors.cpp:95
 #, fuzzy
+#| msgid "Amino Acid"
 msgid "By Amino Acid"
 msgstr "Amino kiseline"
 
