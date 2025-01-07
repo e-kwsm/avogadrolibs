@@ -1920,8 +1920,9 @@ msgid "Scale Cell Volume"
 msgstr "Scala il volume della cellula"
 
 #: qtgui/rwmolecule.cpp:989 qtgui/rwmolecule.cpp:1014
+#, fuzzy
 msgid "Build Super Cell"
-msgstr ""
+msgstr "Costruisci Super Cella"
 
 #: qtgui/rwmolecule.cpp:1039
 msgid "Niggli Reduction"
