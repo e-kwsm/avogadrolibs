@@ -7117,7 +7117,7 @@ msgstr ""
 #: qtplugins/select/select.cpp:502
 #, fuzzy
 msgid "Select Residue"
-msgstr "Selecciona per residu"
+msgstr "Selecciona residu"
 
 #: qtplugins/select/select.cpp:634
 msgid "Select all atoms."
