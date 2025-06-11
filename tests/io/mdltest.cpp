@@ -1056,9 +1056,9 @@ TEST(MdlTest, writesAtomBlockChargeField)
   std::string line;
   for (int i = 0; i < 4; ++i)
     ASSERT_TRUE(static_cast<bool>(std::getline(in, line)));
-  for (int i = 0; i < 6; ++i) {
+  for (auto i : expected) {
     ASSERT_TRUE(static_cast<bool>(std::getline(in, line)));
     ASSERT_GE(line.size(), static_cast<size_t>(39));
-    EXPECT_EQ(std::stoi(line.substr(36, 3)), expected[i]) << line;
+    EXPECT_EQ(std::stoi(line.substr(36, 3)), i) << line;
   }
 }

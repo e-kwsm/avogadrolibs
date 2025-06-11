@@ -585,8 +585,8 @@ TEST(UffTypingTest, BenzonitrileKeepsSpTypes)
   bond(molecule, c, n, 3);
 
   std::vector<std::string> types = uffTypes(molecule);
-  for (int k = 0; k < 6; ++k)
-    EXPECT_EQ(types[ring[k]], "C_R");
+  for (auto k : ring)
+    EXPECT_EQ(types[k], "C_R");
   EXPECT_EQ(types[c], "C_1");
   EXPECT_EQ(types[n], "N_1");
 }
@@ -726,9 +726,8 @@ TEST(UffTypingTest, SulfurFluorides)
 
   Molecule sf6;
   Index s6 = addAt(sf6, 16, 0.0, 0.0, 0.0);
-  for (int k = 0; k < 6; ++k)
-    bond(sf6, s6,
-         addAt(sf6, 9, 1.6 * dirs[k][0], 1.6 * dirs[k][1], 1.6 * dirs[k][2]));
+  for (const auto& dir : dirs)
+    bond(sf6, s6, addAt(sf6, 9, 1.6 * dir[0], 1.6 * dir[1], 1.6 * dir[2]));
   EXPECT_EQ(uffTypes(sf6)[0], "S_3+6");
 }
 
