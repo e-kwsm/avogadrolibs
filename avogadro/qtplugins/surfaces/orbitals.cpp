@@ -263,17 +263,17 @@ void Orbitals::calculateOrbitalFromWidget(
 
   // check if the orbital is already in the queue (with same electron type)
   bool found = false;
-  for (int i = 0; i < m_queue.size(); i++) {
-    if (m_queue[i].orbital == orbital && m_queue[i].resolution == resolution &&
-        m_queue[i].electronType == electronType) {
+  for (auto& q : m_queue) {
+    if (q.orbital == orbital && q.resolution == resolution &&
+        q.electronType == electronType) {
       // change the priority to the highest
-      m_queue[i].priority = 0;
+      q.priority = 0;
       // A cancelled calculation, or a result the molecule has since dropped,
       // has to be run (again).
-      if (m_queue[i].state == Completed)
-        hasLiveCube(m_queue[i]);
-      if (m_queue[i].state == Canceled)
-        m_queue[i].state = NotStarted;
+      if (q.state == Completed)
+        hasLiveCube(q);
+      if (q.state == Canceled)
+        q.state = NotStarted;
       found = true;
       break;
     }

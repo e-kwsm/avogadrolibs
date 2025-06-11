@@ -489,8 +489,8 @@ TEST(GltfVisitorTest, mixedTrianglesKeepVertexColors)
   const Vector3f points[5] = { Vector3f(0, 0, 0), Vector3f(1, 0, 0),
                                Vector3f(0, 1, 0), Vector3f(1, 1, 0),
                                Vector3f(2, 1, 0) };
-  for (int i = 0; i < 5; ++i) {
-    vertices.push_back(points[i]);
+  for (const auto& point : points) {
+    vertices.push_back(point);
     normals.push_back(Vector3f(0, 0, 1));
   }
   colors.push_back(green);

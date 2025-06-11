@@ -380,8 +380,8 @@ std::pair<bool, std::vector<bool>> settingsShape(Molecule& molecule)
   if (it == info->settings.end())
     return { false, {} };
   std::vector<bool> shape;
-  for (size_t i = 0; i < it->second.size(); ++i)
-    shape.push_back(it->second[i] != nullptr);
+  for (const auto& i : it->second)
+    shape.push_back(i != nullptr);
   return { true, shape };
 }
 
