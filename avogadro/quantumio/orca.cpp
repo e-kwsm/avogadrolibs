@@ -283,15 +283,15 @@ bool ORCAOutput::read(std::istream& in, Core::Molecule& molecule)
 
   // check bonds from calculated bond orders
   if (!m_bondOrders.empty()) {
-    for (unsigned int i = 0; i < m_bondOrders.size(); i++) {
+    for (const auto& b : m_bondOrders) {
       // m_bondOrders[i][0] is the first atom
       // m_bondOrders[i][1] is the second atom
       // m_bondOrders[i][2] is the bond order
-      if (m_bondOrders[i].size() > 2) {
-        auto bond = molecule.bond(m_bondOrders[i][0], m_bondOrders[i][1]);
-        if (bond.isValid() && bond.order() != m_bondOrders[i][2]) {
+      if (b.size() > 2) {
+        auto bond = molecule.bond(b[0], b[1]);
+        if (bond.isValid() && bond.order() != b[2]) {
           // if the bond order is different, change it
-          bond.setOrder(static_cast<unsigned char>(m_bondOrders[i][2]));
+          bond.setOrder(static_cast<unsigned char>(b[2]));
         }
       }
     }
@@ -306,9 +306,8 @@ bool ORCAOutput::read(std::istream& in, Core::Molecule& molecule)
 
   // add the partial charges
   if (!m_partialCharges.empty()) {
-    for (auto it = m_partialCharges.begin(); it != m_partialCharges.end();
-         ++it) {
-      molecule.setPartialCharges(it->first, it->second);
+    for (const auto& c : m_partialCharges) {
+      molecule.setPartialCharges(c.first, c.second);
     }
   }
 
@@ -1202,11 +1201,10 @@ void ORCAOutput::processLine(std::istream& in,
           Core::getLine(in, key); // energies
           Core::tokenize(key, list);
           // convert these all to double and add to m_orbitalEnergy
-          for (unsigned int i = 0; i < list.size(); i++) {
+          for (auto i : list) {
             // convert from Hartree to eV
             m_orbitalEnergy.push_back(
-              Core::lexicalCast<double>(list[i]).value_or(0.0) *
-              HARTREE_TO_EV_D);
+              Core::lexicalCast<double>(i).value_or(0.0) * HARTREE_TO_EV_D);
           }
 
           Core::getLine(in, key); // occupations
@@ -1297,11 +1295,10 @@ void ORCAOutput::processLine(std::istream& in,
 
             Core::tokenize(key, list);
             // convert these all to double and add to m_betaOrbitalEnergy
-            for (unsigned int i = 0; i < list.size(); i++) {
+            for (auto i : list) {
               // convert from Hartree to eV
               m_betaOrbitalEnergy.push_back(
-                Core::lexicalCast<double>(list[i]).value_or(0.0) *
-                HARTREE_TO_EV_D);
+                Core::lexicalCast<double>(i).value_or(0.0) * HARTREE_TO_EV_D);
             }
 
             Core::getLine(in, key); // symmetries

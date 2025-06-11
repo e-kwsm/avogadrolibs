@@ -211,22 +211,22 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* Data, size_t Size)
       }
       case 18: { // all 3D positions at once (merges when interactive)
         Array<Vector3> positions(rwmol.atomCount());
-        for (Index j = 0; j < positions.size(); ++j)
-          positions[j] = consumeVector3(fdp);
+        for (auto& position : positions)
+          position = consumeVector3(fdp);
         rwmol.setAtomPositions3d(positions);
         break;
       }
       case 19: { // all atomic numbers at once
         Array<unsigned char> numbers(rwmol.atomCount());
-        for (Index j = 0; j < numbers.size(); ++j)
-          numbers[j] = consumeAtomicNumber(fdp);
+        for (auto number : numbers)
+          number = consumeAtomicNumber(fdp);
         rwmol.setAtomicNumbers(numbers);
         break;
       }
       case 20: { // all bond orders at once
         Array<unsigned char> orders(rwmol.bondCount());
-        for (Index j = 0; j < orders.size(); ++j)
-          orders[j] = static_cast<unsigned char>(
+        for (auto order : orders)
+          order = static_cast<unsigned char>(
             1 + (fdp.ConsumeIntegral<uint8_t>() % 3));
         rwmol.setBondOrders(orders);
         break;
@@ -235,8 +235,8 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* Data, size_t Size)
         if (rwmol.atomCount() == 0)
           break;
         Array<std::pair<Index, Index>> pairs(rwmol.bondCount());
-        for (Index j = 0; j < pairs.size(); ++j)
-          pairs[j] =
+        for (auto& pair : pairs)
+          pair =
             std::make_pair(fdp.ConsumeIntegral<uint8_t>() % rwmol.atomCount(),
                            fdp.ConsumeIntegral<uint8_t>() % rwmol.atomCount());
         rwmol.setBondPairs(pairs);

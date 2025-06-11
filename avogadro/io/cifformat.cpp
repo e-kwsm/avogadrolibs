@@ -579,8 +579,8 @@ void perceiveDisorderedBondOrders(Core::Molecule& mol)
   std::vector<std::size_t> layerOf(count, 0);
   bool anyHidden = false;
   if (info != nullptr) {
-    for (std::size_t i = 0; i < info->visible.size(); ++i)
-      anyHidden = anyHidden || !info->visible[i];
+    for (auto&& i : info->visible)
+      anyHidden = anyHidden || !i;
     for (Index i = 0; i < count; ++i) {
       layerOf[i] = mol.layer(i);
       visible[i] =
@@ -760,9 +760,9 @@ bool CifFormat::read(std::istream& inStream, Core::Molecule& molecule)
   // full one, so an ordinary file does not start to write occupancies.
   Core::Array<double> occupancies;
   bool anyPartialOccupancy = false;
-  for (std::size_t i = 0; i < sites.size(); ++i) {
-    occupancies.push_back(sites[i].occupancy);
-    if (sites[i].occupancy != 1.0)
+  for (const auto& site : sites) {
+    occupancies.push_back(site.occupancy);
+    if (site.occupancy != 1.0)
       anyPartialOccupancy = true;
   }
   for (std::size_t i = 0; i < sites.size(); ++i) {

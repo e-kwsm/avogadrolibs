@@ -211,8 +211,8 @@ Eigen::VectorXd parseMask(const Calculator& calc, const PositionArray& array)
     throw py::value_error("mask must have shape (N, 3) or (N,), with N = " +
                           std::to_string(n) + " atoms");
   }
-  for (Eigen::Index i = 0; i < mask.size(); ++i)
-    if (mask[i] != 0.0 && mask[i] != 1.0)
+  for (auto m : mask)
+    if (m != 0.0 && m != 1.0)
       throw py::value_error("mask entries must be 0 (frozen) or 1 (free)");
   return mask;
 }

@@ -74,9 +74,9 @@ void fillBlobs(Cube& cube)
 std::uint64_t hashArray(const Avogadro::Core::Array<Avogadro::Vector3f>& a,
                         std::uint64_t h)
 {
-  for (size_t n = 0; n < a.size(); ++n) {
+  for (const auto& n : a) {
     unsigned char bytes[sizeof(float) * 3];
-    std::memcpy(bytes, a[n].data(), sizeof(bytes));
+    std::memcpy(bytes, n.data(), sizeof(bytes));
     for (unsigned char c : bytes)
       h = (h ^ c) * 1099511628211ull;
   }

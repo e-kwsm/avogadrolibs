@@ -418,8 +418,8 @@ TEST(ChargeModelTest, PotentialsWithoutAtomsAreZero)
   const Array<Vector3> points = gridPoints(5000);
   const Array<double> batch = model.potentials(molecule, points);
   ASSERT_EQ(batch.size(), points.size());
-  for (size_t i = 0; i < batch.size(); ++i)
-    EXPECT_EQ(batch[i], 0.0);
+  for (auto i : batch)
+    EXPECT_EQ(i, 0.0);
 }
 
 TEST(ChargeModelTest, ParallelPotentialsRespectDielectric)
