@@ -1884,8 +1884,8 @@ inline bool Molecule::setDisorders(const Core::Array<std::string>& assemblies,
     return false;
   // Copy first: the arguments may be this molecule's own columns, which the
   // first setAll() would overwrite before the second one reads them.
-  const Core::Array<std::string> assemblyCopy = assemblies;
-  const Core::Array<std::string> groupCopy = groups;
+  const Core::Array<std::string>& assemblyCopy = assemblies;
+  const Core::Array<std::string>& groupCopy = groups;
   m_atomState.disorderAssemblies.setAll(assemblyCopy, count, true);
   m_atomState.disorderGroups.setAll(groupCopy, count, true);
   return true;
