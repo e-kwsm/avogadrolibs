@@ -216,7 +216,7 @@ public:
   std::unordered_set<uint64_t> m_excludedPairs; // 1-2 and 1-3 pairs
   Eigen::VectorXd m_lastVdWPositions; // positions when VdW list was last built
   Core::Molecule* m_molecule;
-  Core::UnitCell* m_cell;
+  std::shared_ptr<Core::UnitCell> m_cell;
 
   static uint64_t pairKey(Index i, Index j)
   {
