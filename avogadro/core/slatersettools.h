@@ -10,6 +10,7 @@
 
 #include "vector.h"
 
+#include <memory>
 #include <vector>
 
 namespace Avogadro::Core {
@@ -64,7 +65,13 @@ public:
 
 private:
   Molecule* m_molecule;
+<<<<<<< HEAD
   SlaterSet* m_basis = nullptr;
+||||||| parent of 3d71fc858 (avogadro/core/gaussiansettools.cpp)
+  SlaterSet* m_basis;
+=======
+  std::shared_ptr<SlaterSet> m_basis;
+>>>>>>> 3d71fc858 (avogadro/core/gaussiansettools.cpp)
 
   bool isSmall(double value) const;
 
