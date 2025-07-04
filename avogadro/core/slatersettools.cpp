@@ -17,7 +17,7 @@ namespace Avogadro::Core {
 SlaterSetTools::SlaterSetTools(Molecule* mol) : m_molecule(mol)
 {
   if (m_molecule)
-    m_basis = dynamic_cast<SlaterSet*>(m_molecule->basisSet());
+    m_basis = std::dynamic_pointer_cast<SlaterSet>(m_molecule->basisSet());
   // Initialize here, on the caller's thread: the concurrent calculators
   // evaluate points from many threads and must only read the basis set.
   if (m_basis != nullptr)
