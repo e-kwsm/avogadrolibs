@@ -791,7 +791,7 @@ void GLWidget::drawFrameStats(bool windowRolled)
   double interval = 0.0;
   if (d->frameIntervalCount > 0) {
     std::array<double, 30> sorted = d->frameIntervals;
-    auto middle = sorted.begin() + d->frameIntervalCount / 2;
+    auto* middle = sorted.begin() + d->frameIntervalCount / 2;
     std::nth_element(sorted.begin(), middle,
                      sorted.begin() + d->frameIntervalCount);
     interval = *middle;
