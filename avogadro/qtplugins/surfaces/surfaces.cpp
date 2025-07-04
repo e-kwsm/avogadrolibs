@@ -114,7 +114,7 @@ void closeMovieWriters(GifWriter*& gif, gwavi_t*& avi)
 
 Surfaces::Surfaces(QObject* p) : ExtensionPlugin(p), d(new PIMPL())
 {
-  auto action = new QAction(this);
+  auto* action = new QAction(this);
   action->setText(tr("Create Surfaces…"));
   connect(action, SIGNAL(triggered()), SLOT(surfacesActivated()));
   connect(&m_displayMeshWatcher, SIGNAL(finished()), SLOT(edtFinished()));
@@ -543,7 +543,7 @@ void Surfaces::surfacesActivated()
 
   if (m_basis) {
     // we have quantum data, set up the dialog accordingly
-    auto gaussian = dynamic_cast<const Core::GaussianSet*>(m_basis);
+    const auto* gaussian = dynamic_cast<const Core::GaussianSet*>(m_basis);
     bool beta = false;
     if (gaussian) {
       auto b = gaussian->moMatrix(GaussianSet::Beta);
@@ -1476,7 +1476,7 @@ void Surfaces::movieFrame()
   QCoreApplication::sendPostedEvents();
   QCoreApplication::processEvents();
 
-  auto glWidget = QtOpenGL::ActiveObjects::instance().activeGLWidget();
+  auto* glWidget = QtOpenGL::ActiveObjects::instance().activeGLWidget();
   if (!glWidget) {
     QMessageBox::warning(
       qobject_cast<QWidget*>(parent()), tr("Avogadro"),
