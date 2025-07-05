@@ -2463,7 +2463,7 @@ bool CjsonFormat::serialize(std::ostream& file, const Molecule& molecule)
     json residues; // array of objects
     Array residueLabels = molecule.residueLabels();
     Index residueIndex = 0;
-    for (auto residue : molecule.residues()) {
+    for (const auto& residue : molecule.residues()) {
       json entry;
       entry["name"] = residue.residueName();
       entry["id"] = residue.residueId();
