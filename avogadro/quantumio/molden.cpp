@@ -156,9 +156,8 @@ bool MoldenFile::buildMolecule(Core::Molecule& molecule, bool withBasis)
   molecule.perceiveBondOrders();
 
   if (withBasis) {
-    auto* basis = new GaussianSet;
+    auto basis = std::make_shared<GaussianSet>();
     if (!load(basis, atomCount)) {
-      delete basis;
       return false;
     }
 
