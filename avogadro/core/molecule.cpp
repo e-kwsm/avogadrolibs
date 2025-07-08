@@ -841,7 +841,7 @@ Molecule::AtomType Molecule::addAtom(unsigned char number)
   // as a removed atom does (see removeAtom()).
   clearCalculatedResults();
   m_atomState.addEntry(atomCount());
-  return AtomType(this, static_cast<Index>(atomCount() - 1));
+  return AtomType(this, atomCount() - 1);
 }
 
 Molecule::AtomType Molecule::addAtom(unsigned char number, Vector3 position3d)
