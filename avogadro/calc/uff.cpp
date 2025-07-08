@@ -584,8 +584,8 @@ public:
       // linear types have 180 in the table, but trans ligands need it too
       Real theta0 =
         (*form == Linear ? 180.0 : uffparams[m_atomTypes[j]].theta0) *
-        DEG_TO_RAD;
-      a._theta0 = theta0 * RAD_TO_DEG; // store in degrees for consistency
+        DEG_TO_RAD<>;
+      a._theta0 = theta0 * RAD_TO_DEG<>; // store in degrees for consistency
 
       // calculate the kijk
       Real rij = calculateRij(i, j);
