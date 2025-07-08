@@ -326,7 +326,7 @@ Evaluation evaluate(const std::string& fullPath, bool stripCharges)
     eval.detail = "reported success with wrong valences";
     return eval;
   }
-  const bool cage = eval.note.size() > 0;
+  const bool cage = !eval.note.empty();
   // A cage's reference is only a reference when it is the 6:6 structure.
   if (anyMultiple && referenceUsable && (!cage || referenceIsSixSix)) {
     const std::string difference =
