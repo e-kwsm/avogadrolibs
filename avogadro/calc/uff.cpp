@@ -727,8 +727,8 @@ public:
         (m_coordinationCenters.count(j) != 0 ? coordinationAngle(*form)
          : *form == Linear                   ? 180.0
                            : uffparams[m_atomTypes[j]].theta0) *
-        DEG_TO_RAD;
-      a._theta0 = theta0 * RAD_TO_DEG; // store in degrees for consistency
+        DEG_TO_RAD<>;
+      a._theta0 = theta0 * RAD_TO_DEG<>; // store in degrees for consistency
 
       // calculate the kijk
       Real rij = calculateRij(i, j);
