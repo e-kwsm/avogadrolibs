@@ -42,7 +42,7 @@ RWMolecule::~RWMolecule() {}
 
 RWMolecule::AtomType RWMolecule::addAtom(unsigned char num, bool usingPositions)
 {
-  auto atomId = static_cast<Index>(m_molecule.atomCount());
+  auto atomId = m_molecule.atomCount();
   auto atomUid = static_cast<Index>(m_molecule.m_atomUniqueIds.size());
 
   auto* comm = new AddAtomCommand(*this, num, usingPositions, atomId, atomUid);
@@ -57,7 +57,7 @@ RWMolecule::AtomType RWMolecule::addAtom(unsigned char num,
   // One command that adds the atom already in place: its position goes into
   // every coordinate set at the same time, and undoing it removes the atom
   // from all of them.
-  auto atomId = static_cast<Index>(m_molecule.atomCount());
+  auto atomId = m_molecule.atomCount();
   auto atomUid = static_cast<Index>(m_molecule.m_atomUniqueIds.size());
 
   auto* comm =
