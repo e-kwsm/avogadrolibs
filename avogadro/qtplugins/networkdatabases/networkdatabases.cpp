@@ -30,7 +30,7 @@ NetworkDatabases::NetworkDatabases(QObject* parent_)
   connect(m_action, &QAction::triggered, this, &NetworkDatabases::showDialog);
 }
 
-NetworkDatabases::~NetworkDatabases() {}
+NetworkDatabases::~NetworkDatabases() = default;
 
 QList<QAction*> NetworkDatabases::actions() const
 {

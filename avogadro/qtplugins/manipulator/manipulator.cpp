@@ -65,7 +65,7 @@ Manipulator::Manipulator(QObject* parent_)
           &Manipulator::buttonClicked);
 }
 
-Manipulator::~Manipulator() {}
+Manipulator::~Manipulator() = default;
 
 void Manipulator::setIcon(bool darkTheme)
 {

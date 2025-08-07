@@ -44,7 +44,7 @@ MolecularProperties::MolecularProperties(QObject* parent_)
           &MolecularProperties::updateNameReady);
 }
 
-MolecularProperties::~MolecularProperties() {}
+MolecularProperties::~MolecularProperties() = default;
 
 QString MolecularProperties::description() const
 {

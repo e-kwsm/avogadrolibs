@@ -42,7 +42,7 @@ FetchPDB::FetchPDB(QObject* parent_)
   connect(m_action, &QAction::triggered, this, &FetchPDB::showDialog);
 }
 
-FetchPDB::~FetchPDB() {}
+FetchPDB::~FetchPDB() = default;
 
 QList<QAction*> FetchPDB::actions() const
 {
