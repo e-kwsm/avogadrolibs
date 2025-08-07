@@ -33,7 +33,7 @@ SVG::SVG(QObject* parent_)
   connect(m_action, &QAction::triggered, this, &SVG::render);
 }
 
-SVG::~SVG() {}
+SVG::~SVG() = default;
 
 QList<QAction*> SVG::actions() const
 {

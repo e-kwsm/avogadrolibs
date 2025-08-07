@@ -49,7 +49,7 @@ MolecularProperties::MolecularProperties(QObject* parent_)
   registerMolecularPropertiesCommands();
 }
 
-MolecularProperties::~MolecularProperties() {}
+MolecularProperties::~MolecularProperties() = default;
 
 QString MolecularProperties::description() const
 {

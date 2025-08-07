@@ -31,7 +31,7 @@ POVRay::POVRay(QObject* p)
   connect(m_action, &QAction::triggered, this, &POVRay::render);
 }
 
-POVRay::~POVRay() {}
+POVRay::~POVRay() = default;
 
 QList<QAction*> POVRay::actions() const
 {

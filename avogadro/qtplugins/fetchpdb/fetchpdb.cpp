@@ -45,7 +45,7 @@ FetchPDB::FetchPDB(QObject* parent_)
   registerFetchPDBCommands();
 }
 
-FetchPDB::~FetchPDB() {}
+FetchPDB::~FetchPDB() = default;
 
 QList<QAction*> FetchPDB::actions() const
 {

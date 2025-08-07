@@ -79,7 +79,7 @@ Hydrogens::Hydrogens(QObject* parent_)
   registerHydrogensCommands();
 }
 
-Hydrogens::~Hydrogens() {}
+Hydrogens::~Hydrogens() = default;
 
 QString Hydrogens::description() const
 {

@@ -27,7 +27,7 @@ PLY::PLY(QObject* p)
   connect(m_action, &QAction::triggered, this, &PLY::render);
 }
 
-PLY::~PLY() {}
+PLY::~PLY() = default;
 
 QList<QAction*> PLY::actions() const
 {

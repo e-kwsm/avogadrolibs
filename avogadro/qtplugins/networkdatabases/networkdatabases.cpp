@@ -33,7 +33,7 @@ NetworkDatabases::NetworkDatabases(QObject* parent_)
   registerNetworkDatabasesCommands();
 }
 
-NetworkDatabases::~NetworkDatabases() {}
+NetworkDatabases::~NetworkDatabases() = default;
 
 QList<QAction*> NetworkDatabases::actions() const
 {
