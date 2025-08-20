@@ -367,7 +367,7 @@ std::vector<std::vector<size_t>> perceiveRings(const Graph& graph)
   const size_t edges = graph.edgeCount();
   const size_t vertices = graph.vertexCount();
   if (edges + components <= vertices)
-    return std::vector<std::vector<size_t>>();
+    return {};
   const size_t ringCount = edges + components - vertices;
 
   // Algorithm 1 - create the distance and pid matrices.
