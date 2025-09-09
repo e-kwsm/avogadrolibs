@@ -387,7 +387,7 @@ void Manipulator::translate(Vector3 delta, const std::vector<bool>& locked,
   for (Index i = 0; i < m_molecule->atomCount(); ++i) {
     if (moveSelected && !m_molecule->atomSelected(i))
       continue;
-    else if (!moveSelected && m_molecule->atomSelected(i))
+    if (!moveSelected && m_molecule->atomSelected(i))
       continue;
     if (locked[i])
       continue;
@@ -420,7 +420,7 @@ void Manipulator::rotate(Vector3 delta, Vector3 centroid,
   for (Index i = 0; i < m_molecule->atomCount(); ++i) {
     if (moveSelected && !m_molecule->atomSelected(i))
       continue;
-    else if (!moveSelected && m_molecule->atomSelected(i))
+    if (!moveSelected && m_molecule->atomSelected(i))
       continue;
     if (locked[i])
       continue;
@@ -439,7 +439,7 @@ void Manipulator::axisRotate(Vector3 delta, Vector3 centroid,
   for (Index i = 0; i < m_molecule->atomCount(); ++i) {
     if (moveSelected && !m_molecule->atomSelected(i))
       continue;
-    else if (!moveSelected && m_molecule->atomSelected(i))
+    if (!moveSelected && m_molecule->atomSelected(i))
       continue;
     if (locked[i])
       continue;
