@@ -874,7 +874,8 @@ bool GaussianFchk::readDensityMatrix(std::istream& in, unsigned int n,
           std::string_view(line).substr(c * width, width);
         if (static_cast<int>(substring.length()) != width) {
           break;
-        } else if (cnt >= n) {
+        }
+        if (cnt >= n) {
           cout << "Too many variables read in. File may be inconsistent. "
                << cnt << " of " << n << '\n';
           return false;
@@ -997,7 +998,8 @@ bool GaussianFchk::readSpinDensityMatrix(std::istream& in, unsigned int n,
           std::string_view(line).substr(c * width, width);
         if (static_cast<int>(substring.length()) != width) {
           break;
-        } else if (cnt >= n) {
+        }
+        if (cnt >= n) {
           cout << "Too many variables read in. File may be inconsistent. "
                << cnt << " of " << n << '\n';
           return false;
