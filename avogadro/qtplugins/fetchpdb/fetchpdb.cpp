@@ -4,6 +4,7 @@
 ******************************************************************************/
 
 #include "fetchpdb.h"
+#include "qtgui/extensionplugin.h"
 
 #include <avogadro/io/compression.h>
 #include <avogadro/io/fileformatmanager.h>
@@ -20,6 +21,14 @@
 #include <QtWidgets/QInputDialog>
 #include <QtWidgets/QMessageBox>
 #include <QtWidgets/QProgressDialog>
+#include <qobject.h>
+#include <qobjectdefs.h>
+#include <qlist.h>
+#include <qcontainerfwd.h>
+#include <qwidget.h>
+#include <qlineedit.h>
+#include <qnetworkrequest.h>
+#include <qtmetamacros.h>
 
 namespace Avogadro::QtPlugins {
 
