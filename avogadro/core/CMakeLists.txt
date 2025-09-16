@@ -103,6 +103,7 @@ target_sources(Core PRIVATE
   bondordersolver_p.cpp
   bondordersolver_p.h
   conformerquantity.cpp
+  constraint.cpp
   convexhull.cpp
   coordinateblockgenerator.cpp
   crystaltools.cpp
