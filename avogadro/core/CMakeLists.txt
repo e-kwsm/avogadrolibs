@@ -95,6 +95,7 @@ avogadro_headers(Core
 
 target_sources(Core PRIVATE
   angleiterator.cpp
+  angletools.cpp
   aromaticity.cpp
   atomutilities.cpp
   bondordersolver_p.cpp
