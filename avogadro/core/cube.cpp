@@ -17,10 +17,8 @@ namespace Avogadro::Core {
 
 Cube::Cube()
   : m_data(0), m_min(0.0, 0.0, 0.0), m_max(0.0, 0.0, 0.0),
-    m_spacing(0.0, 0.0, 0.0), m_points(0, 0, 0), m_minValue(0.0),
-    m_maxValue(0.0), m_cubeType(None), m_lock(nullptr),
-    m_steps(Matrix3::Zero()), m_stepsInverse(Matrix3::Zero()),
-    m_axisAligned(true)
+    m_spacing(0.0, 0.0, 0.0), m_points(0, 0, 0), m_steps(Matrix3::Zero()),
+    m_stepsInverse(Matrix3::Zero())
 {
 }
 

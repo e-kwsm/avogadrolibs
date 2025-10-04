@@ -387,8 +387,8 @@ private:
   MatrixX m_density;     //! Density matrix
   MatrixX m_spinDensity; //! Spin Density matrix
 
-  unsigned int m_numMOs; //! The number of GTOs (not always!)
-  bool m_init;           //! Has the calculation been initialised?
+  unsigned int m_numMOs = 0; //! The number of GTOs (not always!)
+  bool m_init = false;       //! Has the calculation been initialised?
 
   /**
    * Is the last entry of m_gtoIndices the end-of-primitives entry added by
@@ -402,7 +402,7 @@ private:
   /** @return True if any shell is spherical (D5, F7, G9, H11, I13). */
   bool hasSphericalShell() const;
 
-  ScfType m_scfType;
+  ScfType m_scfType = Rhf;
 
   std::string m_functionalName;
 };

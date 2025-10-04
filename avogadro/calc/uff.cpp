@@ -216,7 +216,7 @@ public:
   std::unordered_set<uint64_t> m_excludedPairs; // 1-2 and 1-3 pairs
   Eigen::VectorXd m_lastVdWPositions; // positions when VdW list was last built
   Core::Molecule* m_molecule;
-  Core::UnitCell* m_cell;
+  Core::UnitCell* m_cell = nullptr;
 
   static uint64_t pairKey(Index i, Index j)
   {
@@ -224,7 +224,7 @@ public:
                  : (uint64_t(j) << 32 | uint64_t(i));
   }
 
-  UFFPrivate(Core::Molecule* mol = nullptr) : m_molecule(mol), m_cell(nullptr)
+  UFFPrivate(Core::Molecule* mol = nullptr) : m_molecule(mol)
   {
     if (mol == nullptr || mol->atomCount() < 2) {
       return; // nothing to do
@@ -1380,7 +1380,7 @@ public:
   }
 };
 
-UFF::UFF() : d(nullptr)
+UFF::UFF()
 {
   // defined for every element in the parameter table (1-103, plus the
   // dummy atom at 0)
