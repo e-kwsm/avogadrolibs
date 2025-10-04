@@ -104,8 +104,8 @@ std::unique_ptr<QtGui::Molecule> selectionCopy(const QtGui::Molecule& mol)
 } // namespace
 
 CopyPaste::CopyPaste(QObject* parent_)
-  : Avogadro::QtGui::ExtensionPlugin(parent_), m_pastedFormat(nullptr),
-    m_molecule(nullptr), m_copyAction(new QAction(tr("Copy"), this)),
+  : Avogadro::QtGui::ExtensionPlugin(parent_),
+    m_copyAction(new QAction(tr("Copy"), this)),
     // don't translate SMILES, InChI, or XYZ
     m_copySMILES(new QAction("SMILES", this)),
     m_copyMappedSMILES(new QAction(tr("Atom Mapped SMILES"), this)),

@@ -51,7 +51,7 @@ private slots:
 private:
   std::string m_name = "Force";
 
-  QWidget* m_setupWidget;
+  QWidget* m_setupWidget = nullptr;
   float m_length;
   float m_arrowWidth;
   Vector3ub m_color;

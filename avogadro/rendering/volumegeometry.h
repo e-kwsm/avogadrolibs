@@ -91,8 +91,8 @@ protected:
   Private* d;
 
   // Viewport size of the scene depth copy:
-  int m_width;
-  int m_height;
+  int m_width = 0;
+  int m_height = 0;
 };
 
 } // namespace Avogadro::Rendering

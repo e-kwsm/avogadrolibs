@@ -10,9 +10,7 @@
 
 namespace Avogadro::QtGui {
 
-UndoMergeTracker::UndoMergeTracker(QUndoStack* stack)
-  : m_stack(nullptr), m_fieldId(-1), m_command(nullptr), m_index(-1),
-    m_editing(false), m_undone(false)
+UndoMergeTracker::UndoMergeTracker(QUndoStack* stack) : m_stack(nullptr)
 {
   setUndoStack(stack);
 }

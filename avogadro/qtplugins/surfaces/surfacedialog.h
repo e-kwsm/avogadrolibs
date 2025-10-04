@@ -95,7 +95,7 @@ signals:
 
 private:
   Ui::SurfaceDialog* m_ui;
-  bool m_automaticResolution;
+  bool m_automaticResolution = true;
   int m_homo = 0;     // counting from one
   int m_betaHomo = 0; // the same as m_homo without separate beta orbitals
   int m_numMOs = 0;

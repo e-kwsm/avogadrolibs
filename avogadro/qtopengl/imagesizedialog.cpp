@@ -31,7 +31,7 @@ ImageSizeDialog::ImageSizeDialog(GLWidget* glWidget, const QString& settingsKey,
                                  bool showTransparent, bool evenDimensions,
                                  QWidget* parent, bool defaultTransparent)
   : QDialog(parent), m_glWidget(glWidget), m_settingsKey(settingsKey),
-    m_even(evenDimensions), m_transparent(nullptr)
+    m_even(evenDimensions)
 {
   setWindowTitle(tr("Image Size"));
 

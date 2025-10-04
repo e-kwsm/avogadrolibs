@@ -28,7 +28,7 @@ using Rendering::ArrowGeometry;
 using Rendering::GeometryNode;
 using Rendering::GroupNode;
 
-Force::Force(QObject* p) : ScenePlugin(p), m_setupWidget(nullptr)
+Force::Force(QObject* p) : ScenePlugin(p)
 {
   m_layerManager = QtGui::PluginLayerManager(m_name);
 

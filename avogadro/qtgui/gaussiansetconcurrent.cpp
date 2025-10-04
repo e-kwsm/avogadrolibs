@@ -48,8 +48,7 @@ QSet<GaussianSetConcurrent*>& liveCalculations()
 }
 } // namespace
 
-GaussianSetConcurrent::GaussianSetConcurrent(QObject* p)
-  : QObject(p), m_gaussianShells(nullptr), m_set(nullptr), m_tools(nullptr)
+GaussianSetConcurrent::GaussianSetConcurrent(QObject* p) : QObject(p)
 {
   liveCalculations().insert(this);
   // Watch for the future

@@ -70,9 +70,9 @@ private:
   void save();
 
   QAction* m_activateAction;
-  QtGui::RWMolecule* m_molecule;
-  QtOpenGL::GLWidget* m_glWidget;
-  Rendering::GLRenderer* m_renderer;
+  QtGui::RWMolecule* m_molecule = nullptr;
+  QtOpenGL::GLWidget* m_glWidget = nullptr;
+  Rendering::GLRenderer* m_renderer = nullptr;
   QtGui::RWMolecule::PersistentAtomType m_selectedAtom;
   QString m_text;
 };

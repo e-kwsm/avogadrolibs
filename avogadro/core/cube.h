@@ -388,16 +388,16 @@ protected:
   std::vector<float> m_data;
   Vector3 m_min, m_max, m_spacing;
   Vector3i m_points;
-  float m_minValue, m_maxValue;
+  float m_minValue = 0.0f, m_maxValue = 0.0f;
   std::string m_name;
-  Type m_cubeType;
-  Mutex* m_lock;
+  Type m_cubeType = None;
+  Mutex* m_lock = nullptr;
   /** Columns are the step vectors along i, j, k. */
   Matrix3 m_steps;
   /** The inverse of m_steps; only set (and used) for a skewed grid. */
   Matrix3 m_stepsInverse;
   /** True when m_steps has exactly zero off-diagonal elements. */
-  bool m_axisAligned;
+  bool m_axisAligned = true;
 
   /** Set every geometry member from an origin, dimensions and steps. */
   void applyLimits(const Vector3& origin, const Vector3i& dim,

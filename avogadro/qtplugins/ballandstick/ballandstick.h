@@ -58,7 +58,7 @@ public slots:
   void opacityChanged(int value);
 
 private:
-  Rendering::GroupNode* m_group;
+  Rendering::GroupNode* m_group = nullptr;
   // What the last process() built, checked by updateCoordinates().
   const QtGui::Molecule* m_molecule = nullptr;
   Index m_atomCount = 0;

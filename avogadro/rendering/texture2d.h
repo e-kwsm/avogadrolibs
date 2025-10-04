@@ -181,7 +181,7 @@ private:
 
   class Private;
   Private* const d;
-  bool m_dirty;
+  bool m_dirty = true;
   mutable std::string m_error;
 };
 

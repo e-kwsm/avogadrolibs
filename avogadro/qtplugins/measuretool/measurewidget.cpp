@@ -21,9 +21,7 @@
 
 namespace Avogadro::QtPlugins {
 
-MeasureWidget::MeasureWidget(QWidget* parent_)
-  : QWidget(parent_), m_content(nullptr), m_emptyLabel(nullptr),
-    m_fixedMovesLabel(nullptr), m_messageLabel(nullptr), m_atomCount(-1)
+MeasureWidget::MeasureWidget(QWidget* parent_) : QWidget(parent_)
 {
   m_emptyLabel = new QLabel(tr("Click up to four atoms to measure them.\n"
                                "Type a new value to move the atoms."),

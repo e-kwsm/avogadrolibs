@@ -40,10 +40,7 @@ const float TRACKBALL_SPAN =
 
 Navigator::Navigator(QObject* parent_)
   : QtGui::ToolPlugin(parent_), m_activateAction(new QAction(this)),
-    m_molecule(nullptr), m_glWidget(nullptr), m_toolWidget(nullptr),
-    m_renderer(nullptr), m_pressedButtons(Qt::NoButton),
-    m_referencePoint(Vector3f::Zero()), m_hasReferencePoint(false),
-    m_currentAction(Nothing)
+    m_pressedButtons(Qt::NoButton), m_referencePoint(Vector3f::Zero())
 {
   QString shortcut = tr("Ctrl+1", "control-key 1");
   m_activateAction->setText(tr("Navigate"));

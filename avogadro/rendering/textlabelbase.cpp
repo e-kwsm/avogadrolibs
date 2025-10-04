@@ -48,12 +48,12 @@ public:
   VertexArrayObject vao;
 
   // Sentinels:
-  bool textureInvalid;
-  bool vboInvalid;
+  bool textureInvalid = true;
+  bool vboInvalid = true;
 
   // Uniforms:
   Vector3f anchor;
-  float radius;
+  float radius = 0.0;
   float pixelRatio = 1.0f;
   Texture2D texture;
 
@@ -74,9 +74,7 @@ public:
   void uploadVbo(ShaderProgram& shaderProgram);
 };
 
-TextLabelBase::RenderImpl::RenderImpl()
-  : vertices(4), textureInvalid(true), vboInvalid(true),
-    anchor(Vector3f::Zero()), radius(0.0)
+TextLabelBase::RenderImpl::RenderImpl() : vertices(4), anchor(Vector3f::Zero())
 {
   texture.setMinFilter(Texture2D::Linear);
   texture.setMagFilter(Texture2D::Linear);

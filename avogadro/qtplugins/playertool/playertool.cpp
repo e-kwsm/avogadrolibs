@@ -61,12 +61,7 @@ unsigned int frameChangeFlags(bool dynamicBonding)
 
 PlayerTool::PlayerTool(QObject* parent_)
   : QtGui::ToolPlugin(parent_), m_activateAction(new QAction(this)),
-    m_molecule(nullptr), m_renderer(nullptr), m_currentFrame(0),
-    m_frameCount(0), m_updatingWidgets(false), m_toolWidget(nullptr),
-    m_timer(this), m_animationFPS(nullptr), m_frameIdx(nullptr),
-    m_firstFrameIdx(nullptr), m_lastFrameIdx(nullptr),
-    m_dynamicBonding(nullptr), m_glWidget(nullptr), m_slider(nullptr),
-    playButton(nullptr)
+    m_timer(this)
 {
   m_timer.setTimerType(Qt::PreciseTimer);
   connect(&m_timer, &QTimer::timeout, this, &PlayerTool::animateDue);

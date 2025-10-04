@@ -214,19 +214,19 @@ private:
   Core::Array<Identifier> hits(const GroupNode* group,
                                const Frustrum& frustrum) const;
 
-  bool m_valid;
-  float m_pixelRatio;
+  bool m_valid = false;
+  float m_pixelRatio = 1.0f;
   float m_projectionScale = 1.0f;
   std::string m_error;
   Camera m_camera;
   Camera m_overlayCamera;
   Scene m_scene;
-  TextRenderStrategy* m_textRenderStrategy;
+  TextRenderStrategy* m_textRenderStrategy = nullptr;
   SolidPipeline m_solidPipeline;
   VolumeGeometry m_volume;
 
   Vector3f m_center;
-  float m_radius;
+  float m_radius = 20.0;
 
   // Render timing state; kept out of the header.
   class Private;

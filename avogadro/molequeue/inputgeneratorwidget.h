@@ -241,11 +241,11 @@ private:
   void connectButtons();
 
   Ui::InputGeneratorWidget* m_ui;
-  bool m_updatePending;
-  bool m_resizeOnShow;
+  bool m_updatePending = false;
+  bool m_resizeOnShow = false;
   /** Window widths with the preview shown or hidden (0 = not yet known). */
-  int m_shownWidth;
-  int m_hiddenWidth;
+  int m_shownWidth = 0;
+  int m_hiddenWidth = 0;
   /** Splitter sizes when the preview was last hidden. */
   QList<int> m_splitterSizes;
   /** True while the overwrite prompt is open (blocks nested prompts). */

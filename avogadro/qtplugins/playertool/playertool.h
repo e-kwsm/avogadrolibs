@@ -158,11 +158,11 @@ private:
   QVariantMap frameResult() const;
 
   QAction* m_activateAction;
-  QtGui::Molecule* m_molecule;
-  Rendering::GLRenderer* m_renderer;
+  QtGui::Molecule* m_molecule = nullptr;
+  Rendering::GLRenderer* m_renderer = nullptr;
   /** The trajectory frame, tracking the molecule's active coordinate set. */
-  int m_currentFrame;
-  int m_frameCount;
+  int m_currentFrame = 0;
+  int m_frameCount = 0;
   /** The source being played: trajectoryId() or a published frame set id. */
   QString m_source = trajectoryId();
   bool m_userPickedSource = false;
@@ -176,20 +176,20 @@ private:
   mutable QWidget* m_sourceRow = nullptr;
   mutable QComboBox* m_sourceCombo = nullptr;
   mutable QPushButton* m_keepButton = nullptr;
-  bool m_updatingWidgets;
-  mutable QWidget* m_toolWidget;
+  bool m_updatingWidgets = false;
+  mutable QWidget* m_toolWidget = nullptr;
   QTimer m_timer;
   QElapsedTimer m_playClock;
   qint64 m_playTicks = 0;
   double m_playFps = 5.0;
-  mutable QSpinBox* m_animationFPS;
-  mutable QSpinBox* m_frameIdx;
-  mutable QSpinBox* m_firstFrameIdx;
-  mutable QSpinBox* m_lastFrameIdx;
-  mutable QCheckBox* m_dynamicBonding;
-  mutable QOpenGLWidget* m_glWidget;
-  mutable QSlider* m_slider;
-  mutable QPushButton* playButton;
+  mutable QSpinBox* m_animationFPS = nullptr;
+  mutable QSpinBox* m_frameIdx = nullptr;
+  mutable QSpinBox* m_firstFrameIdx = nullptr;
+  mutable QSpinBox* m_lastFrameIdx = nullptr;
+  mutable QCheckBox* m_dynamicBonding = nullptr;
+  mutable QOpenGLWidget* m_glWidget = nullptr;
+  mutable QSlider* m_slider = nullptr;
+  mutable QPushButton* playButton = nullptr;
 };
 
 inline void PlayerTool::setGLRenderer(Rendering::GLRenderer* renderer)

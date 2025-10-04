@@ -159,17 +159,17 @@ private:
                             const QVector<Index>& atomIndices) const;
 
   QAction* m_activateAction;
-  QtGui::Molecule* m_molecule;
-  QtGui::RWMolecule* m_rwMolecule;
-  Rendering::GLRenderer* m_renderer;
+  QtGui::Molecule* m_molecule = nullptr;
+  QtGui::RWMolecule* m_rwMolecule = nullptr;
+  Rendering::GLRenderer* m_renderer = nullptr;
   /// Persistent unique ids of the measured atoms, not atom indices: indices
   /// are invalidated whenever an atom is added to or removed from the
   /// molecule.
   QVector<Index> m_atomIds;
   QPoint m_pressPosition;
-  bool m_dragged;
+  bool m_dragged = false;
 
-  MeasureWidget* m_widget;
+  MeasureWidget* m_widget = nullptr;
   /// Collapses consecutive arrow/wheel steps on the same field into a
   /// single undo step. Its stack is whichever molecule's undo stack is
   /// currently being edited; see setMolecule().

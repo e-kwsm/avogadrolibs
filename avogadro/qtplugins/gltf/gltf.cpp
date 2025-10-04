@@ -26,8 +26,8 @@
 namespace Avogadro::QtPlugins {
 
 GLTF::GLTF(QObject* p)
-  : Avogadro::QtGui::ExtensionPlugin(p), m_molecule(nullptr), m_scene(nullptr),
-    m_camera(nullptr), m_action(new QAction(tr("glTF Scene (.glb)…"), this))
+  : Avogadro::QtGui::ExtensionPlugin(p),
+    m_action(new QAction(tr("glTF Scene (.glb)…"), this))
 {
   connect(m_action, SIGNAL(triggered()), SLOT(exportScene()));
   registerExportCommand();

@@ -146,14 +146,14 @@ private:
   Core::Array<PackedVertex> m_vertices;
   Core::Array<unsigned int> m_indices;
   Vector3ub m_color;
-  unsigned char m_opacity;
+  unsigned char m_opacity = 255;
 
   // Cached axis-aligned bounding box of m_vertices; valid if m_hasBounds.
   Vector3f m_boundsMin;
   Vector3f m_boundsMax;
-  bool m_hasBounds;
+  bool m_hasBounds = false;
 
-  bool m_dirty;
+  bool m_dirty = false;
 
   class Private;
   Private* d;

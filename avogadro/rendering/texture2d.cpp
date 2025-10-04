@@ -133,7 +133,7 @@ public:
   Texture2D::WrappingOption wrappingT = Texture2D::Repeat;
 };
 
-Texture2D::Texture2D() : d(new Private), m_dirty(true) {}
+Texture2D::Texture2D() : d(new Private) {}
 
 Texture2D::~Texture2D()
 {

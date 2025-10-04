@@ -80,7 +80,7 @@ private:
   QSpinBox* m_width;
   QSpinBox* m_height;
   QCheckBox* m_lock;
-  QCheckBox* m_transparent; // null unless the check box is offered
+  QCheckBox* m_transparent = nullptr; // null unless the check box is offered
   double m_aspect = 1.0;
 };
 

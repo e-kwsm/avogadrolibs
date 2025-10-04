@@ -106,7 +106,7 @@ private:
   QString displayLayerName(const std::string& name) const;
   /** Tell views that @p layer's icon in @p column changed. */
   void emitLayerIconChanged(size_t layer, int column);
-  size_t m_item;
+  size_t m_item = 0;
 
   QIcon m_plusIcon;
   QIcon m_dotsIcon;

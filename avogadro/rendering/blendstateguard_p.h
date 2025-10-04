@@ -21,9 +21,7 @@ namespace Avogadro::Rendering {
 class BlendStateGuard
 {
 public:
-  BlendStateGuard()
-    : m_enabled(glIsEnabled(GL_BLEND) == GL_TRUE), m_srcRgb(GL_SRC_ALPHA),
-      m_dstRgb(GL_ONE_MINUS_SRC_ALPHA), m_srcAlpha(GL_ONE), m_dstAlpha(GL_ONE)
+  BlendStateGuard() : m_enabled(glIsEnabled(GL_BLEND) == GL_TRUE)
   {
     glGetIntegerv(GL_BLEND_SRC_RGB, &m_srcRgb);
     glGetIntegerv(GL_BLEND_DST_RGB, &m_dstRgb);
@@ -47,10 +45,10 @@ public:
 
 private:
   bool m_enabled;
-  GLint m_srcRgb;
-  GLint m_dstRgb;
-  GLint m_srcAlpha;
-  GLint m_dstAlpha;
+  GLint m_srcRgb = GL_SRC_ALPHA;
+  GLint m_dstRgb = GL_ONE_MINUS_SRC_ALPHA;
+  GLint m_srcAlpha = GL_ONE;
+  GLint m_dstAlpha = GL_ONE;
 };
 
 } // namespace Avogadro::Rendering

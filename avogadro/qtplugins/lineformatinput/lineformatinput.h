@@ -41,7 +41,7 @@ private:
   /// Maps identifier to extension:
   QMap<QString, std::string> m_formats;
 
-  QtGui::Molecule* m_molecule;
+  QtGui::Molecule* m_molecule = nullptr;
 };
 
 inline QString LineFormatInput::description() const

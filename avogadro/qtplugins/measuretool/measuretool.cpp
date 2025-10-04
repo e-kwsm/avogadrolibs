@@ -125,9 +125,7 @@ int requiredAtomCount(MeasureField field)
 } // namespace
 
 MeasureTool::MeasureTool(QObject* parent_)
-  : QtGui::ToolPlugin(parent_), m_activateAction(new QAction(this)),
-    m_molecule(nullptr), m_rwMolecule(nullptr), m_renderer(nullptr),
-    m_dragged(false), m_widget(nullptr)
+  : QtGui::ToolPlugin(parent_), m_activateAction(new QAction(this))
 {
   QString shortcut = tr("Ctrl+8", "control-key 8");
   m_activateAction->setText(tr("Measure"));
