@@ -156,8 +156,8 @@ public:
 };
 
 VolumeGeometry::VolumeGeometry()
-  : m_positiveColor(255, 0, 0), m_negativeColor(0, 0, 255), m_cube(nullptr),
-    m_dirty(true), d(new Private), m_width(0), m_height(0)
+  : m_positiveColor(255, 0, 0), m_negativeColor(0, 0, 255), m_dirty(true),
+    d(new Private)
 {
 }
 
@@ -170,8 +170,7 @@ VolumeGeometry::~VolumeGeometry()
 VolumeGeometry::VolumeGeometry(const VolumeGeometry& other)
   : Drawable(other), m_positiveColor(other.m_positiveColor),
     m_negativeColor(other.m_negativeColor), m_cube(other.m_cube),
-    m_alphaScale(other.m_alphaScale), m_dirty(true), d(new Private), m_width(0),
-    m_height(0)
+    m_alphaScale(other.m_alphaScale), m_dirty(true), d(new Private)
 {
 }
 

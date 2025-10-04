@@ -125,9 +125,9 @@ private:
   void atomLeftDrag(QMouseEvent* e);
 
   QAction* m_activateAction;
-  QtGui::RWMolecule* m_molecule;
-  QtOpenGL::GLWidget* m_glWidget;
-  Rendering::GLRenderer* m_renderer;
+  QtGui::RWMolecule* m_molecule = nullptr;
+  QtOpenGL::GLWidget* m_glWidget = nullptr;
+  Rendering::GLRenderer* m_renderer = nullptr;
   // The tool dock may own and delete the lazily created panel first.
   mutable QPointer<EditorToolWidget> m_toolWidget;
   unsigned char m_atomicNumber = 6;
@@ -140,11 +140,11 @@ private:
   Qt::MouseButtons m_pressedButtons;
   QPoint m_clickPosition;
   unsigned char m_clickedAtomicNumber;
-  bool m_bondAdded;
-  bool m_fixValenceLater;
+  bool m_bondAdded = false;
+  bool m_fixValenceLater = false;
   // The drag is over a locked atom and has changed nothing: the release
   // drops its undo entry.
-  bool m_dragCanceled;
+  bool m_dragCanceled = false;
   QString m_keyPressBuffer;
   QTimer* m_keyPressTimer;
   QtGui::PluginLayerManager m_layerManager;

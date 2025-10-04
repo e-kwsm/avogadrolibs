@@ -100,10 +100,10 @@ private slots:
 private:
   QFuture<void> m_future;
   QFutureWatcher<void> m_watcher;
-  QVector<SlaterShell>* m_shells;
+  QVector<SlaterShell>* m_shells = nullptr;
 
-  Core::SlaterSet* m_set;
-  Core::SlaterSetTools* m_tools;
+  Core::SlaterSet* m_set = nullptr;
+  Core::SlaterSetTools* m_tools = nullptr;
   // Keeps the basis set the workers read alive for the job, even if the
   // molecule later detaches from it and hands it to an undo snapshot.
   std::shared_ptr<const Core::BasisSet> m_basisHandle;

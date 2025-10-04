@@ -76,8 +76,8 @@ private:
   bool m_cartesianF = true;
   bool m_cartesianG = true;
 
-  double m_coordFactor;
-  int m_electrons;
+  double m_coordFactor = 1.0;
+  int m_electrons = 0;
   int m_electronsBeta = 0; // part of m_electrons from Spin= Beta orbitals
   unsigned int m_numBasisFunctions = 0;
   std::vector<int> m_aNums;
@@ -111,7 +111,7 @@ private:
     Title,
     Unrecognized
   };
-  Mode m_mode;
+  Mode m_mode = Unrecognized;
 
   // True if a [Title] line says the file was written by ORCA (orca_2mkl)
   bool m_orcaTitle = false;

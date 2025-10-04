@@ -48,9 +48,8 @@ public:
 };
 
 MeshGeometry::MeshGeometry()
-  : m_color(255, 0, 0), m_opacity(255), m_boundsMin(Vector3f::Zero()),
-    m_boundsMax(Vector3f::Zero()), m_hasBounds(false), m_dirty(false),
-    d(new Private)
+  : m_color(255, 0, 0), m_boundsMin(Vector3f::Zero()),
+    m_boundsMax(Vector3f::Zero()), d(new Private)
 {
 }
 

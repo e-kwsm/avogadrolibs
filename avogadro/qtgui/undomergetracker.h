@@ -122,17 +122,17 @@ private:
   // address is still seen as a different stack by setUndoStack().
   QPointer<QUndoStack> m_stack;
   QMetaObject::Connection m_connection;
-  int m_fieldId;
-  const QUndoCommand* m_command;
-  int m_index;
+  int m_fieldId = -1;
+  const QUndoCommand* m_command = nullptr;
+  int m_index = -1;
   /// True from the start of beginEdit() until recordEdit(), endRun() or
   /// cancelEdit(), so the index changes those calls themselves cause (our
   /// own undo(), the caller's push, our own redo()) aren't mistaken for an
   /// outside change that should end the run.
-  bool m_editing;
+  bool m_editing = false;
   /// True if the beginEdit() currently in progress called undo(); tells
   /// cancelEdit() whether there is anything to redo() back.
-  bool m_undone;
+  bool m_undone = false;
 };
 
 } // namespace Avogadro::QtGui

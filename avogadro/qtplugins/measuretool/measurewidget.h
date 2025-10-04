@@ -95,11 +95,11 @@ private:
   void addRow(MeasureField field, const QString& name, const QString& suffix,
               double minimum, double maximum, double singleStep, bool wrap);
 
-  QWidget* m_content;
-  QLabel* m_emptyLabel;
-  QLabel* m_fixedMovesLabel;
-  QLabel* m_messageLabel;
-  int m_atomCount;
+  QWidget* m_content = nullptr;
+  QLabel* m_emptyLabel = nullptr;
+  QLabel* m_fixedMovesLabel = nullptr;
+  QLabel* m_messageLabel = nullptr;
+  int m_atomCount = -1;
   std::array<Row, MeasureFieldCount> m_rows;
 };
 

@@ -47,7 +47,7 @@ std::optional<int> arrayCount(const string& key)
 
 } // namespace
 
-MopacAux::MopacAux() : m_electrons(0) {}
+MopacAux::MopacAux() = default;
 
 MopacAux::~MopacAux() {}
 

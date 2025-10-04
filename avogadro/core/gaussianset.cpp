@@ -18,7 +18,7 @@ using std::vector;
 
 namespace Avogadro::Core {
 
-GaussianSet::GaussianSet() : m_numMOs(0), m_init(false), m_scfType(Rhf) {}
+GaussianSet::GaussianSet() = default;
 
 unsigned int GaussianSet::addBasis(unsigned int atom, orbital type)
 {
@@ -366,7 +366,7 @@ void GaussianSet::initCalculation()
   if (m_init)
     return;
 
-  // This currently just involves normalizing all contraction coefficients.
+  // This currently just involves normalising all contraction coefficients.
   // Everything derived below is rebuilt from the shells each time, since this
   // runs again whenever shells, primitives or MOs are added after an earlier
   // call.
@@ -382,7 +382,7 @@ void GaussianSet::initCalculation()
     m_primitiveNormalization = PrimitiveNormalization::Normalize;
   }
 
-  // Initialize the new data structures that are hopefully more efficient
+  // Initialise the new data structures that are hopefully more efficient
   unsigned int indexMO = 0;
   unsigned int skip = 0; // for unimplemented shells
 

@@ -217,7 +217,7 @@ public:
 };
 
 GLWidget::GLWidget(QWidget* p)
-  : GLWidgetBase(p), m_activeTool(nullptr), m_defaultTool(nullptr),
+  : GLWidgetBase(p),
 #ifdef Q_OS_WASM
     m_glWindow(new WasmOpenGLWindow(this)), m_glContainer(nullptr),
 #endif

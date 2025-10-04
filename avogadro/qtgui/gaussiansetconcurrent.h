@@ -109,11 +109,11 @@ private slots:
 private:
   QFuture<void> m_future;
   QFutureWatcher<void> m_watcher;
-  QVector<GaussianShell>* m_gaussianShells;
+  QVector<GaussianShell>* m_gaussianShells = nullptr;
   bool m_succeeded = false;
 
-  Core::GaussianSet* m_set;
-  Core::GaussianSetTools* m_tools;
+  Core::GaussianSet* m_set = nullptr;
+  Core::GaussianSetTools* m_tools = nullptr;
   // Keeps the basis set the workers read alive for the job, even if the
   // molecule later detaches from it and hands it to an undo snapshot.
   std::shared_ptr<const Core::BasisSet> m_basisHandle;

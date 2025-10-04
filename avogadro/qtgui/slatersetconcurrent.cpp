@@ -40,8 +40,7 @@ QSet<SlaterSetConcurrent*>& liveCalculations()
 }
 } // namespace
 
-SlaterSetConcurrent::SlaterSetConcurrent(QObject* p)
-  : QObject(p), m_shells(nullptr), m_set(nullptr), m_tools(nullptr)
+SlaterSetConcurrent::SlaterSetConcurrent(QObject* p) : QObject(p)
 {
   liveCalculations().insert(this);
   // Watch for the future
