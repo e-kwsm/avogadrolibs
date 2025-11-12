@@ -504,7 +504,8 @@ void OpenBabel::onOptimizeGeometry()
   // Connect process
   disconnect(m_process);
   m_process->disconnect(this);
-  connect(m_progress, &QProgressDialog::canceled, m_process, &OBProcess::abort);
+  connect(m_progress.get(), &QProgressDialog::canceled, m_process,
+          &OBProcess::abort);
   connect(m_process, &OBProcess::optimizeGeometryStatusUpdate, this,
           &OpenBabel::onOptimizeGeometryStatusUpdate);
   connect(m_process, &OBProcess::optimizeGeometryFinished, this,
@@ -664,7 +665,8 @@ void OpenBabel::onGenerateConformers()
   // Connect process
   disconnect(m_process);
   m_process->disconnect(this);
-  connect(m_progress, &QProgressDialog::canceled, m_process, &OBProcess::abort);
+  connect(m_progress.get(), &QProgressDialog::canceled, m_process,
+          &OBProcess::abort);
   connect(m_process, &OBProcess::conformerStatusUpdate, this,
           &OpenBabel::onConformerStatusUpdate);
   connect(m_process, &OBProcess::generateConformersFinished, this,
@@ -814,7 +816,8 @@ void OpenBabel::onPerceiveBonds()
   // Connect process
   disconnect(m_process);
   m_process->disconnect(this);
-  connect(m_progress, &QProgressDialog::canceled, m_process, &OBProcess::abort);
+  connect(m_progress.get(), &QProgressDialog::canceled, m_process,
+          &OBProcess::abort);
   connect(m_process, &OBProcess::convertFinished, this,
           &OpenBabel::onPerceiveBondsFinished);
 
@@ -903,7 +906,8 @@ void OpenBabel::onAddHydrogens()
   // Connect process
   disconnect(m_process);
   m_process->disconnect(this);
-  connect(m_progress, &QProgressDialog::canceled, m_process, &OBProcess::abort);
+  connect(m_progress.get(), &QProgressDialog::canceled, m_process,
+          &OBProcess::abort);
   connect(m_process, &OBProcess::convertFinished, this,
           &OpenBabel::onHydrogenOperationFinished);
 
@@ -953,7 +957,8 @@ void OpenBabel::onAddHydrogensPh()
   // Connect process
   disconnect(m_process);
   m_process->disconnect(this);
-  connect(m_progress, &QProgressDialog::canceled, m_process, &OBProcess::abort);
+  connect(m_progress.get(), &QProgressDialog::canceled, m_process,
+          &OBProcess::abort);
   connect(m_process, &OBProcess::convertFinished, this,
           &OpenBabel::onHydrogenOperationFinished);
 
@@ -995,7 +1000,8 @@ void OpenBabel::onRemoveHydrogens()
   // Connect process
   disconnect(m_process);
   m_process->disconnect(this);
-  connect(m_progress, &QProgressDialog::canceled, m_process, &OBProcess::abort);
+  connect(m_progress.get(), &QProgressDialog::canceled, m_process,
+          &OBProcess::abort);
   connect(m_process, &OBProcess::convertFinished, this,
           &OpenBabel::onHydrogenOperationFinished);
 
@@ -1059,7 +1065,8 @@ void OpenBabel::initializeProgressDialog(const QString& title,
                                          int value, bool showDialog)
 {
   if (!m_progress)
-    m_progress = new QProgressDialog(qobject_cast<QWidget*>(parent()));
+    m_progress =
+      std::make_unique<QProgressDialog>(qobject_cast<QWidget*>(parent()));
 
   m_progress->setWindowTitle(title);
   m_progress->setLabelText(label);
