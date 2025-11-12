@@ -14,6 +14,7 @@
 
 #include <QtCore/QMultiMap>
 
+#include <memory>
 #include <vector>
 
 class QAction;
@@ -53,7 +54,7 @@ public:
 
   QStringList menuPath(QAction*) const override;
 
-  QList<Io::FileFormat*> fileFormats() const override;
+  QList<std::unique_ptr<Io::FileFormat>> fileFormats() const override;
 
   QString openBabelInfo() const;
 
