@@ -234,8 +234,9 @@ QStringList ConfigurePython::pythonPaths() const
 void ConfigurePython::showDialog()
 {
   if (m_dialog == nullptr) {
-    m_dialog = new ConfigurePythonDialog(qobject_cast<QWidget*>(parent()));
-    connect(m_dialog, &ConfigurePythonDialog::accepted, this,
+    m_dialog =
+      std::make_unique<ConfigurePythonDialog>(qobject_cast<QWidget*>(parent()));
+    connect(m_dialog.get(), &ConfigurePythonDialog::accepted, this,
             &ConfigurePython::accept);
   }
 
