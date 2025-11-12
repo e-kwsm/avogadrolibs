@@ -97,7 +97,8 @@ bool Cp2kInput::readMolecule(QtGui::Molecule& mol)
 void Cp2kInput::menuActivated()
 {
   if (!m_dialog) {
-    m_dialog = new Cp2kInputDialog(qobject_cast<QWidget*>(parent()));
+    m_dialog =
+      std::make_unique<Cp2kInputDialog>(qobject_cast<QWidget*>(parent()));
     connect(m_dialog, &Cp2kInputDialog::openJobOutput, this,
             &Cp2kInput::openJobOutput);
   }
