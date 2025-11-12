@@ -411,9 +411,9 @@ void OpenBabel::onConfigureConformerSearch()
 
   if (m_conformerSearchDialog == nullptr) {
     m_conformerSearchDialog =
-      new ConformerSearchDialog(qobject_cast<QWidget*>(parent()));
-    connect(m_conformerSearchDialog, &ConformerSearchDialog::accepted, this,
-            &OpenBabel::onGenerateConformers);
+      std::make_unique<ConformerSearchDialog>(qobject_cast<QWidget*>(parent()));
+    connect(m_conformerSearchDialog.get(), &ConformerSearchDialog::accepted,
+            this, &OpenBabel::onGenerateConformers);
   }
   // todo set options from last run
   m_conformerSearchDialog->show();
