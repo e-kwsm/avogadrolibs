@@ -94,7 +94,7 @@ signals:
   void recordClicked();
 
 private:
-  Ui::SurfaceDialog* m_ui;
+  std::unique_ptr<Ui::SurfaceDialog> m_ui;
   bool m_automaticResolution;
   int m_homo = 0;     // counting from one
   int m_betaHomo = 0; // the same as m_homo without separate beta orbitals
