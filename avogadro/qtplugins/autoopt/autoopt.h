@@ -18,6 +18,7 @@
 #include <QtCore/QTimer>
 #include <QtWidgets/QAbstractButton>
 
+#include <memory>
 #include <vector>
 
 class QThread;
@@ -54,7 +55,7 @@ public:
     return tr("Interactive optimization of molecular geometry");
   }
   unsigned char priority() const override { return 50; }
-  QAction* activateAction() const override { return m_activateAction; }
+  QAction* activateAction() const override { return m_activateAction.get(); }
   QWidget* toolWidget() const override;
 
   void setIcon(bool darkTheme = false) override;
@@ -117,7 +118,7 @@ private:
                   const std::vector<bool>& locked, bool moveSelected = true);
   void tilt(Vector3 delta, Vector3 centroid, const std::vector<bool>& locked);
 
-  QAction* m_activateAction;
+  std::unique_ptr<QAction> m_activateAction;
   QtGui::RWMolecule* m_molecule;
   Rendering::GLRenderer* m_renderer;
   Rendering::Identifier m_object;
