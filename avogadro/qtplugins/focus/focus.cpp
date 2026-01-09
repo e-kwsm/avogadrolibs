@@ -24,9 +24,9 @@ Focus::Focus(QObject* parent_)
   m_focusSelectionAction->setProperty("menu priority", 200);
   m_unfocusAction->setProperty("menu priority", 200);
 
-  connect(m_focusSelectionAction, &QAction::triggered, this,
+  connect(m_focusSelectionAction.get(), &QAction::triggered, this,
           &Focus::focusSelection);
-  connect(m_unfocusAction, &QAction::triggered, this, &Focus::unfocus);
+  connect(m_unfocusAction.get(), &QAction::triggered, this, &Focus::unfocus);
 
   registerFocusCommands();
 }
@@ -36,7 +36,7 @@ Focus::~Focus() {}
 QList<QAction*> Focus::actions() const
 {
   QList<QAction*> result;
-  return result << m_focusSelectionAction << m_unfocusAction;
+  return result << m_focusSelectionAction.get() << m_unfocusAction.get();
 }
 
 QStringList Focus::menuPath(QAction*) const
