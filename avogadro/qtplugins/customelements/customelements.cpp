@@ -18,7 +18,7 @@ CustomElements::CustomElements(QObject* parent_)
   : Avogadro::QtGui::ExtensionPlugin(parent_), m_molecule(nullptr),
     m_reassignAction(new QAction(tr("Reassign &Custom Elements…"), this))
 {
-  connect(m_reassignAction, &QAction::triggered, this,
+  connect(m_reassignAction.get(), &QAction::triggered, this,
           &CustomElements::reassign);
 
   updateReassignAction();
@@ -33,7 +33,7 @@ QString CustomElements::description() const
 
 QList<QAction*> CustomElements::actions() const
 {
-  return QList<QAction*>() << m_reassignAction;
+  return QList<QAction*>() << m_reassignAction.get();
 }
 
 QStringList CustomElements::menuPath(QAction*) const
