@@ -30,17 +30,22 @@ Centroid::Centroid(QObject* parent_)
   m_comAction->setProperty("menu priority", 180);
   m_normalAction->setProperty("menu priority", 170);
 
-  connect(m_centroidAction, &QAction::triggered, this, &Centroid::addCentroid);
-  connect(m_comAction, &QAction::triggered, this, &Centroid::addCenterOfMass);
-  connect(m_normalAction, &QAction::triggered, this, &Centroid::normal);
+  connect(m_centroidAction.get(), &QAction::triggered, this,
+          &Centroid::addCentroid);
+  connect(m_comAction.get(), &QAction::triggered, this,
+          &Centroid::addCenterOfMass);
+  connect(m_normalAction.get(), &QAction::triggered, this, &Centroid::normal);
 
   registerCentroidCommands();
 }
 
+Centroid::~Centroid() = default;
+
 QList<QAction*> Centroid::actions() const
 {
   QList<QAction*> result;
-  return result << m_centroidAction << m_comAction << m_normalAction;
+  return result << m_centroidAction.get() << m_comAction.get()
+                << m_normalAction.get();
 }
 
 QStringList Centroid::menuPath(QAction*) const
