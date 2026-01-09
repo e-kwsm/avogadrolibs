@@ -40,7 +40,7 @@ MolecularProperties::MolecularProperties(QObject* parent_)
   m_action->setText(tr("&Molecular…"));
   m_action->setProperty("menu priority", 990);
 
-  connect(m_action, &QAction::triggered, this,
+  connect(m_action.get(), &QAction::triggered, this,
           &MolecularProperties::showDialog);
   connect(m_network, &QNetworkAccessManager::finished, this,
           &MolecularProperties::updateNameReady);
@@ -55,7 +55,7 @@ QString MolecularProperties::description() const
 
 QList<QAction*> MolecularProperties::actions() const
 {
-  return QList<QAction*>() << m_action;
+  return QList<QAction*>() << m_action.get();
 }
 
 QStringList MolecularProperties::menuPath(QAction*) const
