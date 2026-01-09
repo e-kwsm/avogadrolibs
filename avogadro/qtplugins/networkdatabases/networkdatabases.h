@@ -12,6 +12,8 @@
 
 #include <QtCore/QString>
 
+#include <memory>
+
 class QNetworkAccessManager;
 class QNetworkReply;
 class QProgressDialog;
@@ -70,7 +72,7 @@ private:
   /// Add every scripting command to the command registry.
   void registerNetworkDatabasesCommands();
 
-  QAction* m_action;
+  std::unique_ptr<QAction> m_action;
   QtGui::Molecule* m_molecule;
   QNetworkAccessManager* m_network;
   QString m_moleculeName;
