@@ -30,7 +30,7 @@ SVG::SVG(QObject* parent_)
     m_scene(nullptr), m_camera(nullptr),
     m_action(new QAction(tr("&SVG…"), this))
 {
-  connect(m_action, &QAction::triggered, this, &SVG::render);
+  connect(m_action.get(), &QAction::triggered, this, &SVG::render);
 }
 
 SVG::~SVG() {}
@@ -38,7 +38,7 @@ SVG::~SVG() {}
 QList<QAction*> SVG::actions() const
 {
   QList<QAction*> result;
-  return result << m_action;
+  return result << m_action.get();
 }
 
 QStringList SVG::menuPath(QAction*) const
