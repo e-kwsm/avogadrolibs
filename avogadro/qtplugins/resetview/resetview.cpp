@@ -43,8 +43,9 @@ ResetView::ResetView(QObject* parent_)
   m_centerAction->setProperty("menu priority", 210);
   m_viewToAxesAction->setProperty("menu priority", 200);
 
-  connect(m_centerAction, &QAction::triggered, this, &ResetView::centerView);
-  connect(m_viewToAxesAction, &QAction::triggered, this,
+  connect(m_centerAction.get(), &QAction::triggered, this,
+          &ResetView::centerView);
+  connect(m_viewToAxesAction.get(), &QAction::triggered, this,
           &ResetView::alignToAxes);
 
   registerResetViewCommands();
@@ -92,7 +93,7 @@ bool ResetView::handleCommand(const QString& command,
 QList<QAction*> ResetView::actions() const
 {
   QList<QAction*> result;
-  return result << m_centerAction << m_viewToAxesAction;
+  return result << m_centerAction.get() << m_viewToAxesAction.get();
 }
 
 QStringList ResetView::menuPath(QAction*) const
