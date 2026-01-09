@@ -36,7 +36,7 @@ Orbitals::Orbitals(QObject* p)
 {
   m_action->setEnabled(false);
   m_action->setText(tr("Molecular Orbitals…"));
-  connect(m_action, &QAction::triggered, this, &Orbitals::openDialog);
+  connect(m_action.get(), &QAction::triggered, this, &Orbitals::openDialog);
 }
 
 Orbitals::~Orbitals()
@@ -108,7 +108,7 @@ void Orbitals::stopCalculations()
 
 QList<QAction*> Orbitals::actions() const
 {
-  return QList<QAction*>() << m_action;
+  return QList<QAction*>() << m_action.get();
 }
 
 QStringList Orbitals::menuPath(QAction*) const
