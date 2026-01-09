@@ -27,14 +27,15 @@ NetworkDatabases::NetworkDatabases(QObject* parent_)
   m_action->setEnabled(true);
   m_action->setText(tr("Download by &Name…"));
   m_action->setProperty("menu priority", 190);
-  connect(m_action, &QAction::triggered, this, &NetworkDatabases::showDialog);
+  connect(m_action.get(), &QAction::triggered, this,
+          &NetworkDatabases::showDialog);
 }
 
 NetworkDatabases::~NetworkDatabases() {}
 
 QList<QAction*> NetworkDatabases::actions() const
 {
-  return QList<QAction*>() << m_action;
+  return QList<QAction*>() << m_action.get();
 }
 
 QStringList NetworkDatabases::menuPath(QAction*) const
