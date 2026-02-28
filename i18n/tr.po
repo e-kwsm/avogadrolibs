@@ -2875,7 +2875,6 @@ msgstr ""
 
 #: qtplugins/autoopt/autoopt.cpp:322
 #, fuzzy
-#| msgid "Optimize Geometry"
 msgid "Optimize"
 msgstr "İyileştir"
 
