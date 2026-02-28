@@ -783,7 +783,7 @@ void SpectraDialog::updatePlot()
   switch (type) {
     case SpectraType::Infrared:
       windowName = tr("Vibrational Spectra");
-      xTitle = tr("Wavenumbers (cm⁻¹)");
+      xTitle = tr("Wavenumbers") + " (cm⁻¹)";
       yTitle = tr("Transmission");
       transmission = true;
 
@@ -797,7 +797,7 @@ void SpectraDialog::updatePlot()
       break;
     case SpectraType::Raman:
       windowName = tr("Raman Spectra");
-      xTitle = tr("Wavenumbers (cm⁻¹)");
+      xTitle = tr("Wavenumbers") + " (cm⁻¹)";
       yTitle = tr("Intensity");
       // save the plot settings
       settings.beginGroup("spectra/raman");
@@ -810,7 +810,7 @@ void SpectraDialog::updatePlot()
       break;
     case SpectraType::VibrationalCD:
       windowName = tr("Vibrational Circular Dichroism");
-      xTitle = tr("Wavenumbers (cm⁻¹)");
+      xTitle = tr("Wavenumbers") + " (cm⁻¹)";
       yTitle = tr("Intensity");
       // save the plot settings
       settings.beginGroup("spectra/vcd");
@@ -823,7 +823,7 @@ void SpectraDialog::updatePlot()
       break;
     case SpectraType::MagneticCD:
       windowName = tr("Magnetic Circular Dichroism");
-      xTitle = tr("Wavenumbers (cm⁻¹)");
+      xTitle = tr("Wavenumbers") + " (cm⁻¹)";
       yTitle = tr("Intensity");
       // save the plot settings
       settings.beginGroup("spectra/mcd");
