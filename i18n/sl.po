@@ -2545,7 +2545,7 @@ msgstr "Delni naboj…"
 #: qtplugins/applycolors/applycolors.cpp:89
 #, fuzzy
 msgid "By Secondary Structure"
-msgstr "sekundarno strukturo"
+msgstr "Sekundarno Strukturo"
 
 #: qtplugins/applycolors/applycolors.cpp:95
 #, fuzzy
