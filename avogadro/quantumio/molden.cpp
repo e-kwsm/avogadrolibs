@@ -157,7 +157,7 @@ bool MoldenFile::buildMolecule(Core::Molecule& molecule, bool withBasis)
 
   if (withBasis) {
     auto basis = std::make_shared<GaussianSet>();
-    if (!load(basis, atomCount)) {
+    if (!load(basis.get(), atomCount)) {
       return false;
     }
 
@@ -871,7 +871,8 @@ bool MoldenFile::write(std::ostream& out, const Core::Molecule& molecule)
   out << "[Molden Format]\n";
 
   // Get the basis set if available
-  const auto* basis = dynamic_cast<const GaussianSet*>(molecule.basisSet());
+  const auto* basis =
+    dynamic_cast<const GaussianSet*>(molecule.basisSet().get());
 
   // Check for spherical basis functions and write appropriate flags
   if (basis != nullptr) {
