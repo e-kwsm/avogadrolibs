@@ -694,7 +694,7 @@ void Forcefield::setMolecule(const std::shared_ptr<QtGui::Molecule>& mol)
     disconnect(m_molecule, &QtGui::Molecule::changed, this,
                &Forcefield::updateActions);
 
-  m_molecule = mol.get();
+  m_molecule = mol;
 
   // Refresh action enable-state (e.g. batch actions) when the molecule
   // changes - conformers may be added or removed.
@@ -767,7 +767,7 @@ void Forcefield::setupMethod()
         !m_method->setUserOptions(modelOptions.toStdString())) {
       qWarning() << "Failed to parse user options for force field" << methodId;
     }
-    m_method->setMolecule(m_molecule);
+    m_method->setMolecule(m_molecule.get());
   }
 }
 
@@ -778,7 +778,7 @@ void Forcefield::setupConstraints()
 
   // first set the frozen coordinate mask
   auto mask = Core::frozenCoordinateMask(*m_molecule);
-  m_method->setMolecule(m_molecule);
+  m_method->setMolecule(m_molecule.get());
   m_method->setMask(mask);
 
   // now set the constraints
