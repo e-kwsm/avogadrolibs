@@ -52,7 +52,7 @@ QStringList Vibrations::menuPath(QAction*) const
   return path;
 }
 
-void Vibrations::setMolecule(QtGui::Molecule* mol)
+void Vibrations::setMolecule(const std::shared_ptr<QtGui::Molecule>& mol)
 {
   if (m_molecule != nullptr) {
     // Frames belong to the molecule they were built from.
@@ -60,7 +60,7 @@ void Vibrations::setMolecule(QtGui::Molecule* mol)
     m_molecule->disconnect(this);
   }
 
-  m_molecule = mol;
+  m_molecule = mol.get();
   if (m_molecule == nullptr) {
     m_haveModes = false;
     m_modeConformer = -1;
