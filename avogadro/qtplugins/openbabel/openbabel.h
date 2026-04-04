@@ -106,6 +106,7 @@ private:
   /// both the read and write format queries have finished.
   void formatQueryFinished();
 
+<<<<<<< HEAD
   /// Atoms on hidden layers are not sent to Open Babel. Returns false, after
   /// telling the user, if every atom is hidden. Otherwise fills @p toWrite
   /// with the visible copy and returns what to send (the molecule itself when
@@ -121,6 +122,11 @@ private:
 
   QtGui::Molecule* m_molecule;
   std::vector<Index> m_visibleMap; // sent atom -> molecule atom
+||||||| parent of c4f6cb665 (std::shared_ptr<QtGui::Molecule> m_molecule)
+  QtGui::Molecule* m_molecule;
+=======
+  std::shared_ptr<QtGui::Molecule> m_molecule;
+>>>>>>> c4f6cb665 (std::shared_ptr<QtGui::Molecule> m_molecule)
   OBProcess* m_process;
   QList<QAction*> m_actions;
   QList<QByteArray> m_moleculeQueue;

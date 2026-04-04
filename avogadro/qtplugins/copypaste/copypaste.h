@@ -62,7 +62,7 @@ private:
   QByteArray m_pastedData;
   Io::FileFormat* m_pastedFormat;
 
-  QtGui::Molecule* m_molecule;
+  std::shared_ptr<QtGui::Molecule> m_molecule;
 
   // Where the clipboard text came from, so a paste into the same molecule can
   // keep the atoms' layers (layer ids mean nothing in another molecule). The
