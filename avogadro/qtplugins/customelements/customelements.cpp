@@ -43,14 +43,14 @@ QStringList CustomElements::menuPath(QAction*) const
 
 void CustomElements::setMolecule(const std::shared_ptr<QtGui::Molecule>& mol)
 {
-  if (m_molecule != mol.get()) {
+  if (m_molecule != mol) {
     if (m_molecule)
       m_molecule->disconnect(this);
 
-    m_molecule = mol.get();
+    m_molecule = mol;
 
     if (m_molecule)
-      connect(m_molecule, &QtGui::Molecule::changed, this,
+      connect(m_molecule.get(), &QtGui::Molecule::changed, this,
               &CustomElements::moleculeChanged);
 
     updateReassignAction();
