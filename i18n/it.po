@@ -2887,7 +2887,6 @@ msgstr ""
 
 #: qtplugins/autoopt/autoopt.cpp:346
 #, fuzzy
-#| msgid "Optimization"
 msgid "Optimize"
 msgstr "Ottimizza"
 
