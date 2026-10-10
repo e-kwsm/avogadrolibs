@@ -94,7 +94,7 @@ TEST_F(LayerManagerTest, LayerNamesDefaultCopyAndClear)
 
   info->visible.push_back(false);
   info->locked.push_back(false);
-  info->names.push_back("Disorder group 2");
+  info->names.emplace_back("Disorder group 2");
   EXPECT_EQ(info->layerName(1), "Disorder group 2");
 
   Avogadro::Core::MoleculeInfo copy(*info);

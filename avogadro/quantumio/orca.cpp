@@ -1098,7 +1098,7 @@ void ORCAOutput::processLine(std::istream& in,
           // "NewGTO <label>" - without the label there is no basis to read
           if (list.size() < 2)
             break;
-          m_basisAtomLabel.push_back(string(list[1]));
+          m_basisAtomLabel.emplace_back(list[1]);
 
           Core::getLine(in, key);
           key = Core::trimmed(key);
