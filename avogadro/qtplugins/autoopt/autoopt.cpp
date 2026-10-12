@@ -44,6 +44,7 @@
 #include <QtGui/QWheelEvent>
 
 #include <QDebug>
+
 #include <utility>
 
 #include <algorithm>
