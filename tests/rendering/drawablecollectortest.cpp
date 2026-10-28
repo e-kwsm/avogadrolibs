@@ -116,7 +116,7 @@ TEST(DrawableCollectorTest, skipsHiddenSubtrees)
   hiddenGeometry->addDrawable(b);
   shownGeometry->addDrawable(c);
   hiddenGroup->addChild(new GeometryNode);
-  static_cast<GeometryNode*>(hiddenGroup->child(1))->addDrawable(d);
+  dynamic_cast<GeometryNode*>(hiddenGroup->child(1))->addDrawable(d);
 
   hiddenGroup->setVisible(false);
   hiddenGeometry->setVisible(false);
