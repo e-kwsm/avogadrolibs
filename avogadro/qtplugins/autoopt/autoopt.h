@@ -91,9 +91,8 @@ public slots:
   void optimizeStep();
   void dynamicsStep();
 
-  void onOptimizeStepDone(const Eigen::VectorXd& positions,
-                          Eigen::VectorXd gradient, double energy,
-                          bool converged);
+  void onOptimizeStepDone(Eigen::VectorXd positions, Eigen::VectorXd gradient,
+                          double energy, bool converged);
   void onGradientDone(Eigen::VectorXd gradient, double energy);
   void onWorkerReady();
 
