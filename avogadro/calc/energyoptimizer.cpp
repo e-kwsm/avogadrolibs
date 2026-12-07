@@ -52,7 +52,7 @@ bool optimizeLbfgs(EnergyCalculator& method, Eigen::VectorXd& positions,
   // cached energy is finite. Everything else carried in the state (L-BFGS
   // history, stall counters) describes the same trajectory as that cache and
   // is only trusted together with it.
-  if (!(st.gradient.size() == positions.size() && std::isfinite(st.energy))) {
+  if (st.gradient.size() != positions.size() || !std::isfinite(st.energy)) {
     st.clearLbfgsHistory();
   }
 
