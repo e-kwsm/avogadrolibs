@@ -180,7 +180,7 @@ QVariant makeScalar(Reader& r, int type)
     case 0:
       return QVariant(r.raw<int32_t>());
     case 1: // a small index, mostly valid
-      return QVariant(static_cast<int>(r.u8() % 14) - 3);
+      return QVariant((r.u8() % 14) - 3);
     case 2:
       return QVariant(static_cast<qlonglong>(r.raw<int64_t>()));
     case 3:
@@ -196,7 +196,7 @@ QVariant makeScalar(Reader& r, int type)
     case 8:
       return QVariant(static_cast<qulonglong>(r.raw<uint64_t>()));
     case 9: // a number written as text
-      return QVariant(QString::number(static_cast<int>(r.u8() % 14) - 3));
+      return QVariant(QString::number((r.u8() % 14) - 3));
     default:
       return QVariant(specialInts[r.u8() % 10]);
   }

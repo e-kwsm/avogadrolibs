@@ -208,8 +208,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* Data, size_t Size)
         if (mol.atomCount() < 2)
           break;
         auto pick = [&]() {
-          return static_cast<Index>(fdp.ConsumeIntegral<uint8_t>() %
-                                    mol.atomCount());
+          return fdp.ConsumeIntegral<uint8_t>() % mol.atomCount();
         };
         const Index a = pick();
         const Index b = pick();

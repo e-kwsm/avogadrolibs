@@ -154,9 +154,9 @@ FontCache& fontCache()
 
 FontKey fontKey(const QString& family, const TextProperties& prop)
 {
-  const int styles = static_cast<int>(
-    prop.fontStyles() & (TextProperties::Bold | TextProperties::Italic |
-                         TextProperties::Underline));
+  const int styles =
+    prop.fontStyles() &
+    (TextProperties::Bold | TextProperties::Italic | TextProperties::Underline);
   return FontKey(family, prop.pixelHeight(), styles);
 }
 
