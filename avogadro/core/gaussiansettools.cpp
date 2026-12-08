@@ -851,7 +851,7 @@ bool GaussianSetTools::calculateMolecularOrbitalSlab(Cube& cube, int moNumber,
   // tools were built from rather than isValid(): the GUI thread may replace
   // the molecule's basis set pointer (a copy-on-write detach) meanwhile.
   if (!m_valid || m_basis == nullptr ||
-      moNumber > static_cast<int>(m_basis->molecularOrbitalCount()))
+      std::cmp_greater(moNumber, m_basis->molecularOrbitalCount()))
     return false;
 
   const int nx = cube.nx(), ny = cube.ny(), nz = cube.nz();
@@ -889,7 +889,7 @@ double GaussianSetTools::calculateMolecularOrbital(const Vector3& position,
                                                    int mo) const
 {
   if (!isValid() || mo < 0 ||
-      mo >= static_cast<int>(m_basis->molecularOrbitalCount()))
+      std::cmp_greater_equal(mo, m_basis->molecularOrbitalCount()))
     return 0.0;
 
   const MatrixX& matrix = m_basis->moMatrix(m_type);
@@ -1140,7 +1140,7 @@ bool GaussianSetTools::isValid() const
 
 bool GaussianSetTools::moMatrixFits(const MatrixX& moMat) const
 {
-  return static_cast<size_t>(moMat.rows()) >= m_requiredRows;
+  return std::cmp_greater_equal(moMat.rows(), m_requiredRows);
 }
 
 inline void GaussianSetTools::calculateValues(const Vector3& position,
