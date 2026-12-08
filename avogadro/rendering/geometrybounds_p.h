@@ -77,7 +77,7 @@ inline bool rayMayHitBounds(const GeometryBounds& bounds,
   if (!bounds.usable || !origin.allFinite() || !direction.allFinite())
     return true;
   const float length2 = direction.squaredNorm();
-  if (!(length2 > 0.99f && length2 < 1.01f))
+  if (length2 <= 0.99f || length2 >= 1.01f)
     return true;
 
   float tNear = 0.0f; // the ray starts at the origin
