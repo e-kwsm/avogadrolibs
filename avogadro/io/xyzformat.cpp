@@ -18,6 +18,7 @@
 #include <sstream>
 #include <string>
 #include <string_view>
+#include <utility>
 
 using std::endl;
 using std::string;
@@ -289,8 +290,7 @@ bool XyzFormat::read(std::istream& inStream, Core::Molecule& mol)
   }
 
   auto numAtoms2 = lexicalCast<int>(buffer);
-  if (numAtoms2 && *numAtoms2 > 0 &&
-      numAtoms == static_cast<size_t>(*numAtoms2)) {
+  if (numAtoms2 && *numAtoms2 > 0 && std::cmp_equal(numAtoms, *numAtoms2)) {
     Core::getLine(inStream, buffer); // comment line
     // check for properties in the comment line
     if (auto energy = findEnergy(buffer)) {
@@ -301,7 +301,7 @@ bool XyzFormat::read(std::istream& inStream, Core::Molecule& mol)
     int coordSet = 1;
     bool done = false;
     while (numAtoms2 && *numAtoms2 > 0 &&
-           numAtoms == static_cast<size_t>(*numAtoms2)) {
+           std::cmp_equal(numAtoms, *numAtoms2)) {
       Array<Vector3> positions;
       positions.reserve(numAtoms);
 
@@ -344,7 +344,7 @@ bool XyzFormat::read(std::istream& inStream, Core::Molecule& mol)
 
         numAtoms2 = lexicalCast<int>(buffer);
         if (!numAtoms2 || *numAtoms2 <= 0 ||
-            numAtoms != static_cast<size_t>(*numAtoms2))
+            std::cmp_not_equal(numAtoms, *numAtoms2))
           break;
       } else {
         break;
