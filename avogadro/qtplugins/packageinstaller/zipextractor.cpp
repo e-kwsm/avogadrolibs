@@ -22,7 +22,7 @@ bool isRelativeEntry(const char* name)
     return false;
   const auto c = static_cast<unsigned char>(name[0]);
   const bool letter = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
-  return !(letter && name[1] == ':');
+  return !letter || name[1] != ':';
 }
 } // namespace
 
