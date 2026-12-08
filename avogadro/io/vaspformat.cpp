@@ -16,6 +16,7 @@
 #include <algorithm> // for std::count()
 #include <iomanip>
 #include <iostream>
+#include <utility>
 
 namespace Avogadro::Io {
 
@@ -548,7 +549,7 @@ bool OutcarFormat::read(std::istream& inStream, Core::Molecule& mol)
               atomicNum = elementTypes.back(); // default to last element
               for (size_t i = 0; i < atomCounts.size(); ++i) {
                 cumulative += atomCounts[i];
-                if (static_cast<unsigned int>(natoms) < cumulative) {
+                if (std::cmp_less(natoms, cumulative)) {
                   atomicNum = elementTypes[i];
                   break;
                 }

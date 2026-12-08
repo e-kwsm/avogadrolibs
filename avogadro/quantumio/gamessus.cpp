@@ -9,6 +9,7 @@
 #include <avogadro/core/utilities.h>
 
 #include <iostream>
+#include <utility>
 
 using std::cout;
 using std::endl;
@@ -344,8 +345,7 @@ bool GAMESSUSOutput::load(GaussianSet* basis, Index atomCount)
   }
   for (unsigned int i = 0; i < m_shellTypes.size(); ++i) {
     // Shell atoms are numbered from one, in the order of the coordinates.
-    if (m_shelltoAtom[i] < 1 ||
-        static_cast<Index>(m_shelltoAtom[i]) > atomCount) {
+    if (m_shelltoAtom[i] < 1 || std::cmp_greater(m_shelltoAtom[i], atomCount)) {
       appendError("Basis set shell on an atom that was not read: " +
                   std::to_string(m_shelltoAtom[i]));
       return false;

@@ -19,6 +19,7 @@
 #include <memory>
 #include <ostream>
 #include <string>
+#include <utility>
 #include <vector>
 
 using std::map;
@@ -174,7 +175,7 @@ bool TrrFormat::read(std::istream& inStream, Core::Molecule& mol)
   // straight to a "%ds" unpack into raw[1000], overflowing it above 1001 as
   // well as overflowing the read buffer. raw is zero filled and one byte is
   // held back, so what lands in it stays NUL terminated for string(raw).
-  if (slen0 < 1 || slen0 > static_cast<int>(sizeof(raw))) {
+  if (slen0 < 1 || std::cmp_greater(slen0, sizeof(raw))) {
     appendError("TRR file declares an implausible version string length.");
     return false;
   }
@@ -292,7 +293,7 @@ bool TrrFormat::read(std::istream& inStream, Core::Molecule& mol)
     struct_unpack(buff.data(), fmt, &slen0, &slen1);
 
     // Reading trajectory version string, bounded as for the first frame.
-    if (slen0 < 1 || slen0 > static_cast<int>(sizeof(raw))) {
+    if (slen0 < 1 || std::cmp_greater(slen0, sizeof(raw))) {
       appendError("TRR file declares an implausible version string length.");
       return false;
     }

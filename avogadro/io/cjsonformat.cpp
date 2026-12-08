@@ -30,6 +30,7 @@
 #include <limits>
 #include <memory>
 #include <optional>
+#include <utility>
 
 using json = nlohmann::json;
 using ordered_json = nlohmann::ordered_json;
@@ -1164,7 +1165,7 @@ bool CjsonFormat::deserialize(std::istream& file, Molecule& molecule)
           // must not run the nGTO cursor past the exponents/coefficients
           // arrays it indexes into below.
           if (!type || !atomIdx || !nPrim || *atomIdx < 0 ||
-              static_cast<Index>(*atomIdx) >= atomCount || *nPrim < 0 ||
+              std::cmp_greater_equal(*atomIdx, atomCount) || *nPrim < 0 ||
               nGTO + static_cast<size_t>(*nPrim) > exponents.size()) {
             valid = false;
             break;
