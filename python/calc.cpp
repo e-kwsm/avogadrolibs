@@ -129,7 +129,7 @@ Eigen::VectorXd resolvePositions(const Calculator& calc,
     auto buf = positions->request();
     if (buf.ndim != 2 || buf.shape[1] != 3)
       throw py::value_error("positions must have shape (N, 3)");
-    if (static_cast<Index>(buf.shape[0]) != n)
+    if (std::cmp_not_equal(buf.shape[0], n))
       throw py::value_error("positions must have one row per atom (expected " +
                             std::to_string(n) + ", got " +
                             std::to_string(buf.shape[0]) + ")");
@@ -199,12 +199,11 @@ Eigen::VectorXd parseMask(const Calculator& calc, const PositionArray& array)
   auto buf = array.request();
   const double* data = static_cast<const double*>(buf.ptr);
   Eigen::VectorXd mask(static_cast<Eigen::Index>(3 * n));
-  if (buf.ndim == 2 && buf.shape[1] == 3 &&
-      static_cast<Index>(buf.shape[0]) == n) {
+  if (buf.ndim == 2 && buf.shape[1] == 3 && std::cmp_equal(buf.shape[0], n)) {
     if (n > 0)
       std::memcpy(mask.data(), data,
                   static_cast<size_t>(3 * n) * sizeof(double));
-  } else if (buf.ndim == 1 && static_cast<Index>(buf.shape[0]) == n) {
+  } else if (buf.ndim == 1 && std::cmp_equal(buf.shape[0], n)) {
     for (Index i = 0; i < n; ++i)
       mask.segment<3>(static_cast<Eigen::Index>(3 * i)).setConstant(data[i]);
   } else {
