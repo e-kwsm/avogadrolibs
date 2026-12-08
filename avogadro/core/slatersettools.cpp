@@ -55,9 +55,9 @@ double SlaterSetTools::calculateElectronDensity(const Vector3& position) const
 
   const MatrixX& matrix = m_basis->densityMatrix();
   const size_t matrixSize = values.size();
-  if (static_cast<size_t>(matrix.rows()) != matrixSize ||
-      static_cast<size_t>(matrix.cols()) != matrixSize ||
-      static_cast<size_t>(m_basis->normalizedMatrix().rows()) != matrixSize)
+  if (std::cmp_not_equal(matrix.rows(), matrixSize) ||
+      std::cmp_not_equal(matrix.cols(), matrixSize) ||
+      std::cmp_not_equal(m_basis->normalizedMatrix().rows(), matrixSize))
     return 0.0;
 
   // Now calculate the value of the density at this point in space
@@ -136,7 +136,7 @@ std::vector<double> SlaterSetTools::calculateValues(
   for (size_t i = 0; i < basisSize; ++i) {
     // A basis function on an atom that does not exist contributes nothing.
     if (slaterIndices[i] < 0 ||
-        static_cast<Index>(slaterIndices[i]) >= atomsSize)
+        std::cmp_greater_equal(slaterIndices[i], atomsSize))
       continue;
     const double r = distances[slaterIndices[i]];
     const Vector3& delta = deltas[slaterIndices[i]];

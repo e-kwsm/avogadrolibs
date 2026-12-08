@@ -574,7 +574,7 @@ void Molecule::setFrozenAtom(Index atomId, bool frozen)
 bool Molecule::frozenAtom(Index atomId) const
 {
   const auto& mask = m_atomState.frozenMask.storage();
-  if (atomId >= static_cast<Index>(mask.rows() / 3))
+  if (std::cmp_greater_equal(atomId, mask.rows() / 3))
     return false;
 
   auto base = static_cast<Eigen::Index>(atomId * 3);
@@ -588,7 +588,7 @@ bool Molecule::frozenAtom(Index atomId) const
 bool Molecule::frozenAtomAxis(Index atomId, int axis) const
 {
   const auto& mask = m_atomState.frozenMask.storage();
-  if (axis < 0 || axis >= 3 || atomId >= static_cast<Index>(mask.rows() / 3))
+  if (axis < 0 || axis >= 3 || std::cmp_greater_equal(atomId, mask.rows() / 3))
     return false;
 
   auto base = static_cast<Eigen::Index>(atomId * 3);
@@ -1013,7 +1013,7 @@ void swapAtomEntry(std::map<std::string, MatrixX>& models, Index a, Index b,
 {
   using std::swap;
   for (auto& model : models) {
-    if (static_cast<Index>(model.second.size()) > max)
+    if (std::cmp_greater(model.second.size(), max))
       swap(model.second(static_cast<Eigen::Index>(a), 0),
            model.second(static_cast<Eigen::Index>(b), 0));
   }
@@ -1947,7 +1947,7 @@ std::string Molecule::formula(const std::string& delimiter, int over) const
   iter = componentsCount.find("C");
   if (iter != componentsCount.end()) {
     result << "C";
-    if (iter->second > static_cast<size_t>(over))
+    if (std::cmp_greater(iter->second, over))
       result << delimiter << iter->second;
     componentsCount.erase(iter);
 
@@ -1955,21 +1955,21 @@ std::string Molecule::formula(const std::string& delimiter, int over) const
     iter = componentsCount.find("H");
     if (iter != componentsCount.end()) {
       result << delimiter << "H";
-      if (iter->second > static_cast<size_t>(over))
+      if (std::cmp_greater(iter->second, over))
         result << delimiter << iter->second;
       componentsCount.erase(iter);
     }
     iter = componentsCount.find("D");
     if (iter != componentsCount.end()) {
       result << delimiter << "D";
-      if (iter->second > static_cast<size_t>(over))
+      if (std::cmp_greater(iter->second, over))
         result << delimiter << iter->second;
       componentsCount.erase(iter);
     }
     iter = componentsCount.find("T");
     if (iter != componentsCount.end()) {
       result << delimiter << "T";
-      if (iter->second > static_cast<size_t>(over))
+      if (std::cmp_greater(iter->second, over))
         result << delimiter << iter->second;
       componentsCount.erase(iter);
     }
@@ -1979,7 +1979,7 @@ std::string Molecule::formula(const std::string& delimiter, int over) const
   iter = componentsCount.begin();
   while (iter != componentsCount.end()) {
     result << delimiter << iter->first;
-    if (iter->second > static_cast<size_t>(over))
+    if (std::cmp_greater(iter->second, over))
       result << delimiter << iter->second;
     ++iter;
   }
@@ -2238,7 +2238,8 @@ void Molecule::setVibrationRamanIntensities(const Array<double>& intensities,
 Array<Vector3> Molecule::vibrationLx(int mode, size_t conformerIndex) const
 {
   const VibrationData* data = vibrationData(conformerIndex);
-  if (data == nullptr || mode < 0 || mode >= static_cast<int>(data->lx.size()))
+  if (data == nullptr || mode < 0 ||
+      std::cmp_greater_equal(mode, data->lx.size()))
     return Array<Vector3>();
   return data->lx[mode];
 }
@@ -2684,7 +2685,7 @@ size_t Molecule::coordinate3dCount() const
 
 bool Molecule::setCoordinate3d(int coord)
 {
-  if (coord >= 0 && coord < static_cast<int>(m_coordinates3d.size())) {
+  if (coord >= 0 && std::cmp_less(coord, m_coordinates3d.size())) {
     m_positions3d = m_coordinates3d[coord];
     m_coordinate3dIndex = coord;
     return true;
@@ -2909,7 +2910,7 @@ double Molecule::temperature(const Array<Vector3>& velocities) const
 
 Array<Vector3> Molecule::velocities(int index) const
 {
-  if (index >= 0 && index < static_cast<int>(m_velocities.size()))
+  if (index >= 0 && std::cmp_less(index, m_velocities.size()))
     return m_velocities[index];
   return Array<Vector3>();
 }
@@ -2919,7 +2920,7 @@ bool Molecule::setVelocities(const Array<Vector3>& velocities, int index)
   if (index < 0)
     return false;
 
-  if (static_cast<int>(m_velocities.size()) <= index)
+  if (std::cmp_less_equal(m_velocities.size(), index))
     m_velocities.resize(index + 1);
   m_velocities[index] = velocities;
   return true;
@@ -2933,7 +2934,7 @@ void Molecule::clearVelocities()
 
 double Molecule::timeStep(int index, bool& status) const
 {
-  if (static_cast<int>(m_timesteps.size()) <= index) {
+  if (std::cmp_less_equal(m_timesteps.size(), index)) {
     status = false;
     return 0.0;
   }
@@ -2943,7 +2944,7 @@ double Molecule::timeStep(int index, bool& status) const
 
 bool Molecule::setTimeStep(double timestep, int index)
 {
-  if (static_cast<int>(m_timesteps.size()) <= index)
+  if (std::cmp_less_equal(m_timesteps.size(), index))
     m_timesteps.resize(index + 1);
   m_timesteps[index] = timestep;
   return true;

@@ -339,7 +339,7 @@ private:
   {
     const int preferred = m_problem.edges[e].preferred;
     Values values;
-    for (int value = m_lo[e]; value <= m_hi[e]; ++value)
+    for (int value = m_lo[e]; std::cmp_less_equal(value, m_hi[e]); ++value)
       values.data[values.count++] = static_cast<unsigned char>(value);
     // Closest to the preferred value first; of two equally close, the higher.
     std::stable_sort(values.data.begin(), values.data.begin() + values.count,
