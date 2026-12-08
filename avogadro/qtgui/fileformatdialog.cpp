@@ -16,6 +16,7 @@
 #include <QtCore/QRegularExpression>
 #include <QtCore/QSettings>
 
+#include <utility>
 #include <vector>
 
 using Avogadro::Io::FileFormat;
@@ -433,7 +434,7 @@ const Io::FileFormat* FileFormatDialog::selectFileFormat(
     // prefix keeps Open Babel's "Generic Output file format" and script
     // formats from matching, and unlike the full identifier it survives a read
     // changing the identifier of an instance.
-    for (int i = 0; i < static_cast<int>(ffs.size()); ++i) {
+    for (int i = 0; std::cmp_less(i, ffs.size()); ++i) {
       if (ffs[i]->name() == "Generic Output" &&
           idents[i].startsWith("Avogadro:"))
         return ffs[i];
@@ -441,7 +442,7 @@ const Io::FileFormat* FileFormatDialog::selectFileFormat(
 
     // use a script format if set (i.e., these override internal)
     // otherwise use internal over Open Babel
-    for (int i = 0; i < static_cast<int>(ffs.size()); ++i) {
+    for (int i = 0; std::cmp_less(i, ffs.size()); ++i) {
       if (idents[i].startsWith("User")) {
         return ffs[i];
       } else if (idents[i].startsWith("Avogadro")) {

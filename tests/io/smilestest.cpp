@@ -111,7 +111,7 @@ bool everyAtomMapped(const std::string& smiles, Index atomCount)
   }
   if (seen.size() != atomCount)
     return false;
-  return *seen.begin() == 1 && *seen.rbegin() == static_cast<int>(atomCount);
+  return *seen.begin() == 1 && std::cmp_equal(*seen.rbegin(), atomCount);
 }
 
 } // namespace

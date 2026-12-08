@@ -18,6 +18,7 @@
 #include <QtGui/QIcon>
 
 #include <limits>
+#include <utility>
 
 namespace Avogadro::QtGui {
 
@@ -237,7 +238,7 @@ QModelIndex LayerModel::index(int row, int column, const QModelIndex& p) const
   // m_item counts one row per layer entry plus the trailing "+" row, so the
   // valid rows are 0..m_item-1 -- row == m_item is one past the "+" row.
   if (!p.isValid())
-    if (row >= 0 && row < static_cast<int>(m_item))
+    if (row >= 0 && std::cmp_less(row, m_item))
       return createIndex(row, column);
   return QModelIndex();
 }

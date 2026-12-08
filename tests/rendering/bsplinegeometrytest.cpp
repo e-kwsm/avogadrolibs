@@ -17,6 +17,7 @@
 #include <cstdio>
 #include <initializer_list>
 #include <random>
+#include <utility>
 #include <vector>
 
 using namespace CurveTest;
@@ -114,7 +115,7 @@ TEST(BSplineGeometryTest, matchesUniformBasisDefinition)
       spline.addPoint(pts.back(), Vector3ub(1, 2, 3), 0.1f, 0,
                       static_cast<size_t>(i));
     }
-    for (size_t k = 0; k < static_cast<size_t>(n); ++k) {
+    for (size_t k = 0; std::cmp_less(k, n); ++k) {
       for (int j = 0; j < 20; ++j) {
         const float f = static_cast<float>(j) / 20.0f;
         Vector3f a = spline.segment(k, f);
