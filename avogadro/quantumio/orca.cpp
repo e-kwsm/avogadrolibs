@@ -16,6 +16,7 @@
 #include <string_view>
 #include <iostream>
 #include <fstream>
+#include <utility>
 
 using std::string;
 using std::vector;
@@ -289,7 +290,8 @@ bool ORCAOutput::read(std::istream& in, Core::Molecule& molecule)
       // m_bondOrders[i][2] is the bond order
       if (m_bondOrders[i].size() > 2) {
         auto bond = molecule.bond(m_bondOrders[i][0], m_bondOrders[i][1]);
-        if (bond.isValid() && bond.order() != m_bondOrders[i][2]) {
+        if (bond.isValid() &&
+            std::cmp_not_equal(bond.order(), m_bondOrders[i][2])) {
           // if the bond order is different, change it
           bond.setOrder(static_cast<unsigned char>(m_bondOrders[i][2]));
         }
@@ -1405,8 +1407,8 @@ void ORCAOutput::load(GaussianSet* basis, Index atomCount)
   size_t numSPPrimitives = 0;
   for (size_t i = 0; shellsValid && i < m_shellTypes.size(); ++i) {
     // Shell atoms are numbered from one, in the order of the coordinates.
-    if (m_shelltoAtom[i] < 1 ||
-        static_cast<Index>(m_shelltoAtom[i]) > atomCount || m_shellNums[i] < 0)
+    if (m_shelltoAtom[i] < 1 || std::cmp_greater(m_shelltoAtom[i], atomCount) ||
+        m_shellNums[i] < 0)
       shellsValid = false;
     numPrimitives += static_cast<size_t>(m_shellNums[i]);
     // SP shells also need a P coefficient for every primitive.

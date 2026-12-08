@@ -124,9 +124,9 @@ bool isKnownOption(const CommandSpec& command, const QString& key)
 
 bool countAcceptable(const CommandArgumentSpec& spec, size_t count)
 {
-  if (count < static_cast<size_t>(std::max(spec.minCount, 0)))
+  if (std::cmp_less(count, std::max(spec.minCount, 0)))
     return false;
-  if (spec.maxCount >= 0 && count > static_cast<size_t>(spec.maxCount))
+  if (spec.maxCount >= 0 && std::cmp_greater(count, spec.maxCount))
     return false;
   return true;
 }

@@ -57,6 +57,7 @@
 #include <set>
 #include <sstream>
 #include <string>
+#include <utility>
 #include <vector>
 
 // Tests that exercise the deprecated Residue accessors on purpose wrap the
@@ -732,11 +733,11 @@ inline std::string verify(const Avogadro::Core::Molecule& mol,
       const MatrixX charges = mol.partialCharges(type);
       const auto it = a.partialCharges.find(type);
       const double expected = it == a.partialCharges.end() ? 0.0 : it->second;
-      if (static_cast<Index>(charges.rows()) != n ||
+      if (std::cmp_not_equal(charges.rows(), n) ||
           charges(static_cast<Eigen::Index>(i), 0) != expected) {
         out << at << "partial charge '" << type << "': expected " << expected
             << " got "
-            << (static_cast<Index>(charges.rows()) != n
+            << (std::cmp_not_equal(charges.rows(), n)
                   ? std::string("a matrix with the wrong row count")
                   : std::to_string(charges(static_cast<Eigen::Index>(i), 0)));
         return out.str();

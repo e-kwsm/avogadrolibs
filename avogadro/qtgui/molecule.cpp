@@ -18,6 +18,7 @@
 // for HTML-formatted formulas
 #include <QtCore/QRegularExpression>
 #include <QtCore/QString>
+#include <utility>
 
 namespace Avogadro::QtGui {
 
@@ -439,7 +440,7 @@ void Molecule::emitChanged(unsigned int change)
         // With no stored set to move to, put the rest geometry back.
         const int active = coordinate3d();
         const Core::Array<Vector3> target =
-          active >= 0 && active < static_cast<int>(coordinate3dCount())
+          active >= 0 && std::cmp_less(active, coordinate3dCount())
             ? coordinate3d(static_cast<size_t>(active))
             : m_animationRestPositions;
         if (target.empty() || target.size() == atomCount())
@@ -500,7 +501,7 @@ bool Molecule::showAnimationFrame(const QString& id, size_t index)
 
   const bool wasShowing = isShowingAnimationFrame();
   const bool sameFrame = wasShowing && m_shownAnimationId == id &&
-                         m_shownAnimationIndex == static_cast<int>(index);
+                         std::cmp_equal(m_shownAnimationIndex, index);
   if (!wasShowing)
     m_animationRestPositions = atomPositions3d();
 
@@ -543,7 +544,7 @@ void Molecule::refreshShownFrame(const AnimationFrameSet& set)
     return;
   }
 
-  const bool indexChanged = static_cast<int>(index) != m_shownAnimationIndex;
+  const bool indexChanged = std::cmp_not_equal(index, m_shownAnimationIndex);
   const bool moved = frame != atomPositions3d();
   m_shownAnimationIndex = static_cast<int>(index);
   if (moved) {
