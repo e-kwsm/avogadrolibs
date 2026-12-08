@@ -14,6 +14,7 @@
 #include <iostream>
 #include <limits>
 #include <string_view>
+#include <utility>
 
 using std::cout;
 using std::endl;
@@ -320,11 +321,9 @@ void GaussianFchk::processLine(std::istream& in)
     m_vibDisplacements.clear();
     if (tmpVec.size() == static_cast<size_t>(m_numAtoms) * 3 *
                            static_cast<size_t>(m_normalModes)) {
-      for (unsigned int i = 0; i < static_cast<unsigned int>(m_normalModes);
-           ++i) {
+      for (unsigned int i = 0; std::cmp_less(i, m_normalModes); ++i) {
         Core::Array<Vector3> mode;
-        for (unsigned int j = 0; j < static_cast<unsigned int>(m_numAtoms);
-             ++j) {
+        for (unsigned int j = 0; std::cmp_less(j, m_numAtoms); ++j) {
           Vector3 v(tmpVec[i * m_numAtoms * 3 + j * 3],
                     tmpVec[i * m_numAtoms * 3 + j * 3 + 1],
                     tmpVec[i * m_numAtoms * 3 + j * 3 + 2]);
@@ -509,8 +508,7 @@ void GaussianFchk::load(GaussianSet* basis)
       // SP orbital type - actually have to add two shells
       int s = basis->addBasis(m_shelltoAtom[i] - 1, GaussianSet::S);
       int tmpGTO = nGTO;
-      for (unsigned int j = 0; j < static_cast<unsigned int>(m_shellNums[i]);
-           ++j) {
+      for (unsigned int j = 0; std::cmp_less(j, m_shellNums[i]); ++j) {
         if (static_cast<size_t>(nGTO) >= m_a.size() ||
             static_cast<size_t>(nGTO) >= m_c.size()) {
           cout << "GaussianFchk: primitive index out of range.\n";
@@ -520,8 +518,7 @@ void GaussianFchk::load(GaussianSet* basis)
         ++nGTO;
       }
       int p = basis->addBasis(m_shelltoAtom[i] - 1, GaussianSet::P);
-      for (unsigned int j = 0; j < static_cast<unsigned int>(m_shellNums[i]);
-           ++j) {
+      for (unsigned int j = 0; std::cmp_less(j, m_shellNums[i]); ++j) {
         if (static_cast<size_t>(tmpGTO) >= m_a.size() ||
             static_cast<size_t>(tmpGTO) >= m_csp.size()) {
           cout << "GaussianFchk: SP primitive index out of range.\n";
@@ -577,8 +574,7 @@ void GaussianFchk::load(GaussianSet* basis)
       }
       if (type != GaussianSet::UU) {
         int b = basis->addBasis(m_shelltoAtom[i] - 1, type);
-        for (unsigned int j = 0; j < static_cast<unsigned int>(m_shellNums[i]);
-             ++j) {
+        for (unsigned int j = 0; std::cmp_less(j, m_shellNums[i]); ++j) {
           if (static_cast<size_t>(nGTO) >= m_a.size() ||
               static_cast<size_t>(nGTO) >= m_c.size()) {
             cout << "GaussianFchk: primitive index out of range.\n";
@@ -737,7 +733,7 @@ vector<double> GaussianFchk::readArrayD(std::istream& in, unsigned int n,
       for (size_t i = 0; i < maxColumns; ++i) {
         const std::string_view substring =
           std::string_view(line).substr(i * width, width);
-        if (static_cast<int>(substring.length()) != width)
+        if (std::cmp_not_equal(substring.length(), width))
           break;
         if (tmp.size() >= n) {
           cout << "Too many variables read in. File may be inconsistent. "
@@ -853,7 +849,7 @@ bool GaussianFchk::readDensityMatrix(std::istream& in, unsigned int n,
       for (size_t c = 0; c < maxColumns; ++c) {
         const std::string_view substring =
           std::string_view(line).substr(c * width, width);
-        if (static_cast<int>(substring.length()) != width) {
+        if (std::cmp_not_equal(substring.length(), width)) {
           break;
         } else if (cnt >= n) {
           cout << "Too many variables read in. File may be inconsistent. "
@@ -976,7 +972,7 @@ bool GaussianFchk::readSpinDensityMatrix(std::istream& in, unsigned int n,
       for (size_t c = 0; c < maxColumns; ++c) {
         const std::string_view substring =
           std::string_view(line).substr(c * width, width);
-        if (static_cast<int>(substring.length()) != width) {
+        if (std::cmp_not_equal(substring.length(), width)) {
           break;
         } else if (cnt >= n) {
           cout << "Too many variables read in. File may be inconsistent. "

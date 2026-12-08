@@ -461,7 +461,8 @@ bool MdlFormat::read(std::istream& in, Core::Molecule& mol)
           return false;
         }
         if (isotope < 0 ||
-            isotope > std::numeric_limits<unsigned short>::max()) {
+            std::cmp_greater(isotope,
+                             std::numeric_limits<unsigned short>::max())) {
           appendError("Isotope out of range: " + buffer.substr(14 + 8 * i, 3));
           return false;
         }
@@ -861,7 +862,8 @@ bool MdlFormat::readV3000(std::istream& in, Core::Molecule& mol)
             return false;
           }
           if (isotope < 0 ||
-              isotope > std::numeric_limits<unsigned short>::max()) {
+              std::cmp_greater(isotope,
+                               std::numeric_limits<unsigned short>::max())) {
             appendError("Isotope out of range: " + key);
             return false;
           }

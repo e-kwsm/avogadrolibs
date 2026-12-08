@@ -15,6 +15,7 @@
 #include <iostream>
 #include <sstream>
 #include <string_view>
+#include <utility>
 
 using std::cout;
 using std::endl;
@@ -375,7 +376,7 @@ void MoldenFile::processLine(std::istream& in)
           if (numBasisFunctions > 0) {
             const int basisIndex = Core::lexicalCast<int>(list[0]).value_or(0);
             if (basisIndex > 0 &&
-                static_cast<unsigned int>(basisIndex) <= numBasisFunctions) {
+                std::cmp_less_equal(basisIndex, numBasisFunctions)) {
               orbitalCoefficients[static_cast<size_t>(basisIndex - 1)] =
                 coefficient;
             } else if (sequentialIndex < numBasisFunctions) {
@@ -675,7 +676,7 @@ bool MoldenFile::load(GaussianSet* basis, size_t atomCount)
   int nSP = 0; // number of SP shells
   for (unsigned int i = 0; i < m_shellTypes.size(); ++i) {
     if (m_shelltoAtom[i] <= 0 ||
-        static_cast<size_t>(m_shelltoAtom[i]) > atomCount) {
+        std::cmp_greater(m_shelltoAtom[i], atomCount)) {
       appendError("Invalid basis set atom index in Molden file.");
       return false;
     }

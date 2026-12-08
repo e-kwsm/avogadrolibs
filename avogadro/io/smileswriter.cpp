@@ -913,7 +913,7 @@ bool Serializer::needsBrackets(Index atom) const
   // hydrogens this atom actually has. Where it would not -- a radical, or a
   // valence the model does not know -- the count has to be spelled out, which
   // is what keeps a methyl radical from being written as methane.
-  return implied != static_cast<int>(m_implicitH[atom]);
+  return std::cmp_not_equal(implied, m_implicitH[atom]);
 }
 
 bool Serializer::emitAtom(std::string& out, Index atom, std::string& error)
