@@ -71,7 +71,7 @@ public:
    * @return false, changing nothing, if @p index >= @p count.
    */
   template <typename Fill>
-  bool set(Index index, const T& v, Index count, Fill fill)
+  bool set(Index index, const T& v, Index count, const Fill& fill)
   {
     if (index >= count)
       return false;
@@ -132,7 +132,7 @@ public:
    * its entity); neither does (nothing to do).
    */
   template <typename Fill>
-  void swapEntries(Index a, Index b, Fill fill)
+  void swapEntries(Index a, Index b, const Fill& fill)
   {
     using std::swap;
     const Index lo = a < b ? a : b;
@@ -160,7 +160,7 @@ public:
    * does not reach @p index nothing changes.
    */
   template <typename Fill>
-  void removeEntry(Index index, Index count, Fill fill)
+  void removeEntry(Index index, Index count, const Fill& fill)
   {
     trimTo(count);
     if (m_values.size() == count) {
