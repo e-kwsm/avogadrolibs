@@ -47,6 +47,7 @@
 
 #include <algorithm>
 #include <memory>
+#include <utility>
 
 using Avogadro::QtGui::Molecule;
 using Avogadro::Rendering::GeometryNode;
@@ -187,13 +188,14 @@ void AutoOpt::startWorker()
                                          double energy, bool converged) {
     if (generation != m_workerGeneration)
       return;
-    onOptimizeStepDone(positions, gradient, energy, converged);
+    onOptimizeStepDone(std::move(positions), std::move(gradient), energy,
+                       converged);
   };
   auto gradientDone = [this, generation](Eigen::VectorXd gradient,
                                          double energy) {
     if (generation != m_workerGeneration)
       return;
-    onGradientDone(gradient, energy);
+    onGradientDone(std::move(gradient), energy);
   };
 
   if (m_task == 0) {
