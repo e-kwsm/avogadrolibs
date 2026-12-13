@@ -36,6 +36,7 @@
 #include <QtWidgets/QFormLayout>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
+#include <utility>
 
 namespace Avogadro::QtPlugins {
 
@@ -149,7 +150,7 @@ struct LayerLabel : Core::LayerData
   LayerLabel(std::string settings)
   {
     widget = nullptr;
-    deserialize(settings);
+    deserialize(std::move(settings));
   }
 
   LayerData* clone() final { return new LayerLabel(serialize()); }
