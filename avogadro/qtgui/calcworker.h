@@ -127,10 +127,10 @@ public slots:
    *
    * Takes ownership of @p calculator.
    */
-  void initCalculator(Avogadro::Calc::EnergyCalculator* calculator,
-                      Avogadro::Core::Molecule molSnapshot,
-                      Eigen::VectorXd mask,
-                      std::vector<Avogadro::Core::Constraint> constraints);
+  void initCalculator(
+    Avogadro::Calc::EnergyCalculator* calculator,
+    const Avogadro::Core::Molecule& molSnapshot, const Eigen::VectorXd& mask,
+    const std::vector<Avogadro::Core::Constraint>& constraints);
 
   /**
    * Run a chunk of optimization iterations.

@@ -32,10 +32,9 @@ CalcWorker::CalcWorker(QObject* parent) : QObject(parent)
 
 CalcWorker::~CalcWorker() = default;
 
-void CalcWorker::initCalculator(Calc::EnergyCalculator* calculator,
-                                Core::Molecule molSnapshot,
-                                Eigen::VectorXd mask,
-                                std::vector<Core::Constraint> constraints)
+void CalcWorker::initCalculator(
+  Calc::EnergyCalculator* calculator, const Core::Molecule& molSnapshot,
+  const Eigen::VectorXd& mask, const std::vector<Core::Constraint>& constraints)
 {
   m_canceled = false;
   m_calc.reset(calculator);
