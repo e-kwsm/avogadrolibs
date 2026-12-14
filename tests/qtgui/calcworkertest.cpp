@@ -484,7 +484,7 @@ TEST(CalcWorkerTest, hiddenAtomDoesNotMoveOrAffectOptimization)
   const Molecule plain = buildMethaneWithClash(false, false);
   const Molecule hidden = buildMethaneWithClash(true, true);
 
-  auto optimize = [](const Molecule& mol, Eigen::VectorXd start) {
+  auto optimize = [](const Molecule& mol, const Eigen::VectorXd& start) {
     auto run = startUff(mol, Eigen::VectorXd::Ones(3 * mol.atomCount()),
                         std::vector<Avogadro::Core::Constraint>());
     EXPECT_TRUE(waitForSignal(*run.ready));
