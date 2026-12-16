@@ -273,7 +273,7 @@ void CalcWorker::runEvaluateBatch(std::vector<Eigen::VectorXd> coordsList,
     energies.assign(coordsList.size(), 0.0);
     if (computeGradient) {
       for (const auto& coords : coordsList)
-        gradients.push_back(Eigen::VectorXd::Zero(coords.size()));
+        gradients.emplace_back(Eigen::VectorXd::Zero(coords.size()));
     }
     emit evaluateBatchFinished(energies, gradients);
     return;

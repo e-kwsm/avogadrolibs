@@ -1020,7 +1020,7 @@ std::vector<Vector3> methylHydrogens()
   std::vector<Vector3> hydrogens;
   for (int k = 0; k < 3; ++k) {
     const double a = 2.0 * PI_D * k / 3.0 + 0.5 * PI_D;
-    hydrogens.push_back(Vector3(-0.36, 1.03 * std::sin(a), 1.03 * std::cos(a)));
+    hydrogens.emplace_back(-0.36, 1.03 * std::sin(a), 1.03 * std::cos(a));
   }
   return hydrogens;
 }
