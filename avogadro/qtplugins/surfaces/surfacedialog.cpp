@@ -233,8 +233,8 @@ void SurfaceDialog::setupCubes(QStringList cubeNames)
 
   m_ui->surfaceCombo->addItem(tr("From File"), Surfaces::Type::FromFile);
 
-  for (const auto& cubeName : cubeNames) {
-    m_ui->orbitalCombo->addItem(cubeName);
+  for (const auto& n : cubeNames) {
+    m_ui->orbitalCombo->addItem(n);
   }
   m_ui->orbitalCombo->setCurrentIndex(0);
 }

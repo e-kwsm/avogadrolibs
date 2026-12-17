@@ -1054,7 +1054,7 @@ void MoldenFile::writeFrequencies(std::ostream& out,
   for (size_t mode = 0; mode < frequencies.size(); ++mode) {
     out << "vibration " << (mode + 1) << "\n";
     Core::Array<Vector3> lx = molecule.vibrationLx(static_cast<int>(mode));
-    for (auto& atom : lx) {
+    for (const auto& atom : lx) {
       // Convert from Angstrom to Bohr for Molden format
       Vector3 disp = atom * ANGSTROM_TO_BOHR_D;
       out << std::setw(18) << disp.x() << std::setw(18) << disp.y()
