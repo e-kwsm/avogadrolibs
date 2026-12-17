@@ -801,8 +801,9 @@ TEST(RWMoleculeTest, setBondPairs)
   using BondPair = std::pair<Index, Index>;
   Array<BondPair> old(mol.bondPairs());
   Array<BondPair> rep(old);
-  for (auto& it : rep) {
-    ++it.second;
+  for (Array<BondPair>::iterator it = rep.begin(), itEnd = rep.end();
+       it != itEnd; ++it) {
+    ++it->second;
   }
 
   mol.setBondPairs(rep);

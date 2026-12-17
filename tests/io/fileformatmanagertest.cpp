@@ -47,27 +47,27 @@ TEST(FileFormatManagerTest, identifiers)
     std::cout << i << ": " << ids[i] << std::endl;
   std::vector<std::string> mimes = FileFormatManager::instance().mimeTypes();
   std::cout << "\nMIME types supported:\n";
-  for (const auto& mime : mimes)
-    std::cout << "\t" << mime << std::endl;
+  for (size_t i = 0; i < mimes.size(); ++i)
+    std::cout << "\t" << mimes[i] << std::endl;
   std::vector<std::string> extensions =
     FileFormatManager::instance().fileExtensions();
   std::cout << "\nFile extensions supported:\n";
-  for (const auto& extension : extensions)
-    std::cout << "\t" << extension << std::endl;
+  for (size_t i = 0; i < extensions.size(); ++i)
+    std::cout << "\t" << extensions[i] << std::endl;
 }
 
 TEST(FileFormatManagerTest, emptyFile)
 {
   std::vector<std::string> ids = FileFormatManager::instance().identifiers();
-  for (const auto& id : ids) {
+  for (size_t i = 0; i < ids.size(); ++i) {
     FileFormat* format =
-      FileFormatManager::instance().newFormatFromIdentifier(id);
+      FileFormatManager::instance().newFormatFromIdentifier(ids[i]);
     EXPECT_TRUE(format != nullptr);
     if (!format) {
       delete format;
       continue;
     }
-    std::cout << "Testing " << id << std::endl;
+    std::cout << "Testing " << ids[i] << std::endl;
 
     Molecule molecule;
     format->readString("", molecule);

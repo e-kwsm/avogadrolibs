@@ -152,10 +152,10 @@ void SurfaceRender::process(const QtGui::Molecule& mol, GroupNode& node)
         auto vertices = mesh->vertices();
         Vector3ub color1(m_color1[0], m_color1[1], m_color1[2]);
         ls1->reserve(triangles.size() * 3);
-        for (const auto& triangle : triangles) {
-          Vector3f v0 = vertices[triangle[0]];
-          Vector3f v1 = vertices[triangle[1]];
-          Vector3f v2 = vertices[triangle[2]];
+        for (size_t i = 0; i < triangles.size(); ++i) {
+          Vector3f v0 = vertices[triangles[i][0]];
+          Vector3f v1 = vertices[triangles[i][1]];
+          Vector3f v2 = vertices[triangles[i][2]];
           ls1->addLine(v0, v1, color1, width);
           ls1->addLine(v1, v2, color1, width);
           ls1->addLine(v2, v0, color1, width);
@@ -173,10 +173,10 @@ void SurfaceRender::process(const QtGui::Molecule& mol, GroupNode& node)
         triangles = mesh->triangles();
         Vector3ub color2(m_color2[0], m_color2[1], m_color2[2]);
         mesh2Lines->reserve(triangles.size() * 3);
-        for (const auto& triangle : triangles) {
-          Vector3f v0 = vertices2[triangle[0]];
-          Vector3f v1 = vertices2[triangle[1]];
-          Vector3f v2 = vertices2[triangle[2]];
+        for (size_t i = 0; i < triangles.size(); ++i) {
+          Vector3f v0 = vertices2[triangles[i][0]];
+          Vector3f v1 = vertices2[triangles[i][1]];
+          Vector3f v2 = vertices2[triangles[i][2]];
           mesh2Lines->addLine(v0, v1, color2, width);
           mesh2Lines->addLine(v1, v2, color2, width);
           mesh2Lines->addLine(v2, v0, color2, width);

@@ -1997,9 +1997,9 @@ TEST_F(MoleculeTest, formulaCompositionUnitCellCorner)
                          Vector3(10, 10, 0), Vector3(10, 0, 10),
                          Vector3(0, 10, 10), Vector3(10, 10, 10) };
 
-  for (const auto& corner : corners) {
+  for (int i = 0; i < 8; ++i) {
     Atom a = molecule.addAtom(11); // Sodium
-    a.setPosition3d(corner);
+    a.setPosition3d(corners[i]);
   }
 
   std::map<std::string, size_t> comp = molecule.formulaComposition();
@@ -2024,9 +2024,9 @@ TEST_F(MoleculeTest, formulaCompositionUnitCellEdge)
     Vector3(5, 10, 10) // edge along x at y=1, z=1
   };
 
-  for (const auto& edge : edges) {
+  for (int i = 0; i < 4; ++i) {
     Atom a = molecule.addAtom(17); // Chlorine
-    a.setPosition3d(edge);
+    a.setPosition3d(edges[i]);
   }
 
   std::map<std::string, size_t> comp = molecule.formulaComposition();
@@ -2049,9 +2049,9 @@ TEST_F(MoleculeTest, formulaCompositionUnitCellFace)
     Vector3(5, 5, 10) // face at z=1
   };
 
-  for (const auto& face : faces) {
+  for (int i = 0; i < 2; ++i) {
     Atom a = molecule.addAtom(35); // Bromine
-    a.setPosition3d(face);
+    a.setPosition3d(faces[i]);
   }
 
   std::map<std::string, size_t> comp = molecule.formulaComposition();
@@ -2090,9 +2090,9 @@ TEST_F(MoleculeTest, formulaCompositionUnitCellMixed)
                          Vector3(0, 10, 0),  Vector3(0, 0, 10),
                          Vector3(10, 10, 0), Vector3(10, 0, 10),
                          Vector3(0, 10, 10), Vector3(10, 10, 10) };
-  for (const auto& corner : corners) {
+  for (int i = 0; i < 8; ++i) {
     Atom a = molecule.addAtom(11); // Na
-    a.setPosition3d(corner);
+    a.setPosition3d(corners[i]);
   }
 
   // 6 Cl at face centers = 6 * 1/2 = 3 Cl... but we want 1 Cl
@@ -3794,8 +3794,8 @@ private:
   {
     if (!check(*m_mol, m_model, what))
       return false;
-    for (const auto& m_witnesse : m_witnesses) {
-      if (!check(*m_witnesse.first, m_witnesse.second,
+    for (size_t i = 0; i < m_witnesses.size(); ++i) {
+      if (!check(*m_witnesses[i].first, m_witnesses[i].second,
                  "earlier copy, which must not have changed"))
         return false;
     }

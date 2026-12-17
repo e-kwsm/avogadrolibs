@@ -1063,7 +1063,7 @@ void MoldenFile::writeFrequencies(std::ostream& out,
 
   // Write frequencies
   out << "[FREQ]\n";
-  for (auto f : frequencies) {
+  for (double f : frequencies) {
     out << std::setw(18) << f << "\n";
   }
 

@@ -283,7 +283,7 @@ bool ORCAOutput::read(std::istream& in, Core::Molecule& molecule)
 
   // check bonds from calculated bond orders
   if (!m_bondOrders.empty()) {
-    for (const auto& b : m_bondOrders) {
+    for (auto& b : m_bondOrders) {
       // m_bondOrders[i][0] is the first atom
       // m_bondOrders[i][1] is the second atom
       // m_bondOrders[i][2] is the bond order

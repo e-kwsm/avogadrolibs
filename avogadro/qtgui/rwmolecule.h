@@ -1107,7 +1107,7 @@ inline Core::Array<RWMolecule::BondType> RWMolecule::bonds(
 {
   auto atomBonds = m_molecule.bonds(atomId);
   Core::Array<RWMolecule::BondType> result;
-  for (auto& b : atomBonds) {
+  for (const auto& b : atomBonds) {
     result.push_back(BondType(const_cast<RWMolecule*>(this), b.index()));
   }
   return result;

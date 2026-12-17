@@ -798,12 +798,14 @@ void TemplateTool::atomLeftClick(QMouseEvent*)
 
       // Estimate and try to realize bond distances
       for (auto i : templateLigandIndices) {
-        unsigned char ligandAtomicNumber = templateMolecule.atomicNumber(i);
+        unsigned char ligandAtomicNumber =
+          templateMolecule.atomicNumber(i);
         ligandAtomicNumber = (ligandAtomicNumber == 0) ? 6 : ligandAtomicNumber;
         double bondDistance = Core::AtomUtilities::idealBondLength(
           ligandAtomicNumber, m_molecule->atomicNumber(moleculeCenterIndex));
-        Vector3 inVector = templateMolecule.atomPosition3d(templateDummyIndex) -
-                           templateMolecule.atomPosition3d(i);
+        Vector3 inVector =
+          templateMolecule.atomPosition3d(templateDummyIndex) -
+          templateMolecule.atomPosition3d(i);
         Vector3 correctionVector = inVector;
         correctionVector.normalize();
         correctionVector *= bondDistance - inVector.norm();

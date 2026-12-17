@@ -464,7 +464,8 @@ void PackageModel::loadDownloadStats(const QByteArray& jsonBytes)
   }
 
   m_downloadWindowDays = windowDays;
-  for (auto& e : m_entries) {
+  for (int row = 0; row < m_entries.size(); ++row) {
+    PackageEntry& e = m_entries[row];
     // -1 (unknown) rather than 0 for a plugin the counter has never seen:
     // "no data" and "nobody installed it" are different claims.
     e.recentDownloads = counts.value(normalizePackageName(e.name), -1);

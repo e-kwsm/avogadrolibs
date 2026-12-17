@@ -746,8 +746,8 @@ char Molecule::totalSpinMultiplicity() const
   } else {
     // add up the electrons
     unsigned long electrons = 0;
-    for (auto m_atomicNumber : m_atomicNumbers)
-      electrons += m_atomicNumber;
+    for (auto n : m_atomicNumbers)
+      electrons += n;
 
     // adjust by the total charge
     electrons -= totalCharge();
