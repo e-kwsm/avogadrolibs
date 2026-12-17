@@ -218,14 +218,14 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* Data, size_t Size)
       }
       case 19: { // all atomic numbers at once
         Array<unsigned char> numbers(rwmol.atomCount());
-        for (auto number : numbers)
+        for (auto& number : numbers)
           number = consumeAtomicNumber(fdp);
         rwmol.setAtomicNumbers(numbers);
         break;
       }
       case 20: { // all bond orders at once
         Array<unsigned char> orders(rwmol.bondCount());
-        for (auto order : orders)
+        for (auto& order : orders)
           order = static_cast<unsigned char>(
             1 + (fdp.ConsumeIntegral<uint8_t>() % 3));
         rwmol.setBondOrders(orders);
