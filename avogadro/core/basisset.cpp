@@ -76,7 +76,7 @@ unsigned int BasisSet::electronCount(ElectronType type) const
 }
 
 void BasisSet::setSymmetryLabels(const std::vector<std::string>& labels,
-                                        ElectronType type)
+                                 ElectronType type)
 {
   if (type == Paired || type == Alpha)
     m_symmetryLabels[0] = labels;
@@ -84,8 +84,8 @@ void BasisSet::setSymmetryLabels(const std::vector<std::string>& labels,
     m_symmetryLabels[1] = labels;
 }
 
-void BasisSet::setMolecularOrbitalEnergy(
-  const std::vector<double>& energies, ElectronType type)
+void BasisSet::setMolecularOrbitalEnergy(const std::vector<double>& energies,
+                                         ElectronType type)
 {
   if (type == Beta)
     m_moEnergy[1] = energies;
