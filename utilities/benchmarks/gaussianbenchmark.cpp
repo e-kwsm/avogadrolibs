@@ -219,8 +219,7 @@ BenchmarkResult benchmarkFile(const fs::path& moleculePath,
   // Pick the HOMO for MO benchmarking
   // homo() counts from one; the orbital calculation counts from zero
   int homo = static_cast<int>(basis->homo()) - 1;
-  if (homo < 0)
-    homo = 0;
+  homo = std::max(homo, 0);
 
   std::cout << "  " << result.label << ": " << result.atoms << " atoms, "
             << result.basisFunctions << " BFs, " << result.gridPoints
