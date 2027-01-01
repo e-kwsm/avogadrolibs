@@ -313,13 +313,13 @@ std::vector<std::string> FileFormatManager::identifiers(
   return filteredKeysFromFormatMap(filter, m_identifiers);
 }
 
-std::vector<std::string> FileFormatManager::mimeTypes(
+std::set<std::string> FileFormatManager::mimeTypes(
   FileFormat::Operations filter) const
 {
   return filteredKeysFromFormatMap(filter, m_mimeTypes);
 }
 
-std::vector<std::string> FileFormatManager::fileExtensions(
+std::set<std::string> FileFormatManager::fileExtensions(
   FileFormat::Operations filter) const
 {
   return filteredKeysFromFormatMap(filter, m_fileExtensions);

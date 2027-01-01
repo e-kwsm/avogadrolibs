@@ -12,7 +12,7 @@
 
 namespace Avogadro::Io {
 
-std::vector<std::string> SmilesFormat::fileExtensions() const
+std::set<std::string> SmilesFormat::fileExtensions() const
 {
   std::vector<std::string> ext;
   ext.emplace_back("smi");
@@ -20,7 +20,7 @@ std::vector<std::string> SmilesFormat::fileExtensions() const
   return ext;
 }
 
-std::vector<std::string> SmilesFormat::mimeTypes() const
+std::set<std::string> SmilesFormat::mimeTypes() const
 {
   std::vector<std::string> mime;
   mime.emplace_back("chemical/x-daylight-smiles");

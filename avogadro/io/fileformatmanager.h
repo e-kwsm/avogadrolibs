@@ -219,7 +219,7 @@ public:
    * @param filter Bitwise combination of FileFormat::Operation values that
    * represents the minimum required capabilities.
    */
-  std::vector<std::string> mimeTypes(
+  std::set<std::string> mimeTypes(
     FileFormat::Operations filter = FileFormat::None) const;
 
   /**
@@ -228,7 +228,7 @@ public:
    * @param filter Bitwise combination of FileFormat::Operation values that
    * represents the minimum required capabilities.
    */
-  std::vector<std::string> fileExtensions(
+  std::set<std::string> fileExtensions(
     FileFormat::Operations filter = FileFormat::None) const;
 
   /**

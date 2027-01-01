@@ -107,12 +107,12 @@ MklFile::MklFile() = default;
 
 MklFile::~MklFile() = default;
 
-std::vector<std::string> MklFile::fileExtensions() const
+std::set<std::string> MklFile::fileExtensions() const
 {
   return { "mkl" };
 }
 
-std::vector<std::string> MklFile::mimeTypes() const
+std::set<std::string> MklFile::mimeTypes() const
 {
   return {};
 }

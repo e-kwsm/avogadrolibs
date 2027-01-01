@@ -59,8 +59,8 @@ public:
     return "http://opensmiles.org/opensmiles.html";
   }
 
-  std::vector<std::string> fileExtensions() const override;
-  std::vector<std::string> mimeTypes() const override;
+  std::set<std::string> fileExtensions() const override;
+  std::set<std::string> mimeTypes() const override;
 
   /** @copydoc SmilesWriter::setHydrogenMode() */
   void setHydrogenMode(SmilesWriter::HydrogenMode mode)

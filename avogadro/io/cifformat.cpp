@@ -633,12 +633,12 @@ void perceiveDisorderedBondOrders(Core::Molecule& mol)
 
 } // namespace
 
-std::vector<std::string> CifFormat::fileExtensions() const
+std::set<std::string> CifFormat::fileExtensions() const
 {
   return { "cif" };
 }
 
-std::vector<std::string> CifFormat::mimeTypes() const
+std::set<std::string> CifFormat::mimeTypes() const
 {
   return { "chemical/x-cif" };
 }

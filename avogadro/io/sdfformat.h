@@ -79,7 +79,7 @@ public:
   FileFormat* newInstance() const override { return new SdfV3000Format; }
   std::string identifier() const override { return "Avogadro: SDF V3000"; }
   std::string name() const override { return "SDF V3000"; }
-  std::vector<std::string> fileExtensions() const override { return { "sdf" }; }
+  std::set<std::string> fileExtensions() const override { return { "sdf" }; }
 };
 
 } // namespace Avogadro::Io
